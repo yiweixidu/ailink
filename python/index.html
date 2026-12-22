@@ -2,6 +2,7 @@
 <html lang="zh"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico?v=2">
 <title>100 Python projects for life science research</title>
 <meta name="description" content="100 Python projects for medical and life science researchers, in Chinese, English and French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -721,7 +722,7 @@ function detail(p) {
       <span class="lv">${"★".repeat(p.level)}</span>
       <span class="hrs">${esc(T("about_hours"))} ${p.hours} ${esc(T("hours_unit"))}</span>
       ${p.skills.map(s => `<span class="tag">${esc(skill(s))}</span>`).join("")}
-      <span class="tag" style="font-family:var(--mono);font-size:11px">${esc(p.libs)}</span>
+      <span class="tag" style="font-family:var(--mono);font-size:11px">${esc(bf(p, "libs"))}</span>
     </div>`;
 
   // Every project carries its body. This branch should be unreachable; it
