@@ -21,7 +21,7 @@
   var ISSUER_PUBLIC_KEY = 'g0sKgeJv8EBgo8p4ZaROXiLzuQj+MZrRd8AjXP8V0ns=';
   var KEY_IS_DEMO = true;
 
-  var SAMPLE_URL = './sample-certificate.json';
+  var SAMPLE_URL = '../sample-certificate.json';
 
   function b64ToBytes(s) {
     var bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));

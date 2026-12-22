@@ -14,8 +14,8 @@ const check = (name, ok, extra) => {
 const vc = new VirtualConsole();
 vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) console.log('  page error:', e.message); });
 
-const dom = new JSDOM(readFileSync('certificate.html', 'utf8'), {
-  runScripts: 'dangerously', resources: 'usable', url: 'https://ailink.ca/certificate.html',
+const dom = new JSDOM(readFileSync('certificate/index.html', 'utf8'), {
+  runScripts: 'dangerously', resources: 'usable', url: 'https://ailink.ca/certificate/',
   virtualConsole: vc, pretendToBeVisual: true
 });
 const w = dom.window;

@@ -14,8 +14,8 @@ const check = (name, ok, extra) => {
 const vc = new VirtualConsole();
 vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) console.log('  page error:', e.message); });
 
-const dom = new JSDOM(readFileSync('precommit.html', 'utf8'), {
-  runScripts: 'dangerously', resources: 'usable', url: 'https://ailink.ca/precommit.html',
+const dom = new JSDOM(readFileSync('preregistration/index.html', 'utf8'), {
+  runScripts: 'dangerously', resources: 'usable', url: 'https://ailink.ca/preregistration/',
   virtualConsole: vc, pretendToBeVisual: true
 });
 const w = dom.window;

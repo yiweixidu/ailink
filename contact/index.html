@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &middot; AILINK</title>
+<meta name="description" content="Tell AILINK about your lab and what you are trying to verify. A Quebec non-profit building AI4Science infrastructure for molecular biology labs.">
+<link rel="icon" type="image/png" href="../red-png-square.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ailink.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><a href="../">AILINK<span>.</span></a></div>
+  <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <div class="nav-links" id="navLinks">
+    <a href="../" data-i18n="nav_home">Home</a>
+    <a href="../python/" data-i18n="nav_python">Python</a>
+    <a href="../training/" data-i18n="nav_training">Training</a>
+    <a href="../review/" data-i18n="nav_review">Review</a>
+    <a href="../kollata/" data-i18n="nav_projects">Kollata</a>
+    <a href="../contact/" class="current" data-i18n="nav_contact">Contact</a>
+  </div>
+</nav>
+
+<section id="contact">
+  <div class="container">
+    <h2><i class="fas fa-envelope"></i> <span data-i18n="contact_title">Start a conversation</span></h2>
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group"><input type="text" id="name" placeholder="Full name" data-i18n-placeholder="contact_name" required></div>
+        <div class="form-group"><input type="email" id="email" placeholder="Email" data-i18n-placeholder="contact_email" required></div>
+        <div class="form-group"><input type="text" id="institution" placeholder="Institution / Lab" data-i18n-placeholder="contact_inst"></div>
+        <div class="form-group"><textarea id="message" rows="4" placeholder="Tell us about your project..." data-i18n-placeholder="contact_msg" required></textarea></div>
+        <button type="submit" class="btn btn-primary" data-i18n="contact_send" id="submitBtn">Send message</button>
+      </form>
+      <p class="small text-center mt-2" data-i18n="contact_privacy">We'll respond within 2 days. No spam.</p>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <div>&copy; 2026 ailink.ca (non-profit)</div>
+      <div class="small" data-i18n="footer_license">Code MIT &middot; Content CC BY 4.0</div>
+      <div class="footer-nav small">
+        <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../python/" data-i18n="nav_python">Python</a>
+        <a href="../review/" data-i18n="nav_review">Review</a>
+        <a href="../certificate/" data-i18n="nav_certificate">Certificates</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="social-icons">
+        <a href="https://github.com/yiweixidu/ailink" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/company/ailink" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div>
+        <button id="langEnBtn" class="lang-toggle">EN</button>
+        <span class="lang-separator">|</span>
+        <button id="langFrBtn" class="lang-toggle">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/i18n-contact.js"></script>
+<script src="../assets/ailink.js"></script>
+<script type="module">
+import { Client, Databases } from 'https://cdn.jsdelivr.net/npm/appwrite@24.0.0/+esm';
+
+const ENDPOINT = 'https://sgp.cloud.appwrite.io/v1';
+const PROJECT_ID = 'ailink';
+const DATABASE_ID = '69c72699001a3616849c';
+const COLLECTION_ID = 'contact_submissions';
+
+const client = new Client();
+client.setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+const databases = new Databases(client);
+
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const lang = window.AILINK.lang();
+  const btn = document.getElementById('submitBtn');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    institution: document.getElementById('institution').value.trim(),
+    message: document.getElementById('message').value.trim(),
+    submittedat: new Date().toISOString(),
+    language: lang
+  };
+
+  if (!payload.name || !payload.email || !payload.message) {
+    window.AILINK.toast(window.AILINK.t('toast_required'), 'error');
+    btn.disabled = false; btn.textContent = original;
+    return;
+  }
+
+  try {
+    await databases.createDocument(DATABASE_ID, COLLECTION_ID, 'unique()', payload);
+    window.AILINK.toast(window.AILINK.t('toast_success'), 'success');
+    form.reset();
+  } catch (err) {
+    console.error('Appwrite error:', err);
+    window.AILINK.toast(window.AILINK.t('toast_error'), 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+});
+</script>
+</body>
+</html>

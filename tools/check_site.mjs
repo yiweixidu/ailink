@@ -11,9 +11,12 @@ for (const page of pages) {
   console.log(page);
   const html = readFileSync(page, 'utf8');
 
-  const bundle = (html.match(/<script src="\.\/assets\/(i18n-[a-z]+\.js)"/) || [])[1];
-  if (!bundle) { fail('no i18n bundle linked'); continue; }
-  const path = resolve(dirname(page), 'assets', bundle);
+  // pages live either at the root or one folder down, so the bundle is
+  // reached as ./assets/... or ../assets/...
+  const src = (html.match(/<script src="(\.{1,2}\/assets\/i18n-[a-z]+\.js)"/) || [])[1];
+  if (!src) { fail('no i18n bundle linked'); continue; }
+  const bundle = src.split('/').pop();
+  const path = resolve(dirname(page), src);
   if (!existsSync(path)) { fail('missing ' + bundle); continue; }
 
   global.window = {};
@@ -30,7 +33,7 @@ for (const page of pages) {
   // keys fetched from script rather than bound in markup, in the page
   // itself and in every local script it loads
   let scripts = html;
-  for (const m of html.matchAll(/<script src="(\.\/[^"]+)"/g)) {
+  for (const m of html.matchAll(/<script src="(\.{1,2}\/[^"]+)"/g)) {
     const sp = resolve(dirname(page), m[1]);
     if (existsSync(sp) && !sp.endsWith(bundle)) scripts += readFileSync(sp, 'utf8');
   }
@@ -65,7 +68,7 @@ for (const page of pages) {
     }
   }
 
-  for (const m of html.matchAll(/(?:href|src)="(\.\/[^"#]+)"/g)) {
+  for (const m of html.matchAll(/(?:href|src)="(\.{1,2}\/[^"#]*)"/g)) {
     const target = resolve(dirname(page), m[1]);
     if (!existsSync(target)) fail(`broken link ${m[1]}`);
   }
