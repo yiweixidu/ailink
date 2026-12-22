@@ -1,0 +1,14 @@
+{
+  "badge": {
+    "id": "AILINK-DEMO-0001",
+    "issuer": "AILINK / LIENAI",
+    "issuer_url": "https://ailink.ca",
+    "holder": "Demo Student",
+    "course": "Python for Life Science Research — Module M01",
+    "completed": "2026-07-15",
+    "hours": 24,
+    "repository": "https://github.com/example/m01-work"
+  },
+  "signature": "xRMUAFdhmHHFDTq1UlJ51WHO1qJoHelqg3Ph32+j53EVWwS7pJgCDKsBYMVMde/5MVByhdhIuvPy/DoqjxZYCg==",
+  "algorithm": "Ed25519"
+}

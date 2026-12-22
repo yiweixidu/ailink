@@ -1,0 +1,114 @@
+# =====================================================================
+#  ailink.ca — what must never enter this repository
+#
+#  This repository IS the website. GitHub Pages serves every committed
+#  file at https://ailink.ca/<path>, whether or not anything links to
+#  it. There is no "in the repo but not on the site". So the question
+#  "what must not be uploaded" and the question "what must not be
+#  committed" have the same answer, and it is this file.
+#
+#  Git also keeps history. A file committed once and deleted later is
+#  still in the history and still recoverable by anyone who clones the
+#  repository. For a private key that means deleting it is not a fix —
+#  the only fix is to generate a new key and reissue. So the rule is to
+#  keep these things out in the first place.
+# =====================================================================
+
+# --- 1. The issuer private key -----------------------------------------
+# tools/sign_badge.py --keygen writes tools/issuer_key.json. That file
+# signs every certificate and every pre-registration AILINK issues.
+# Anyone holding it can forge both. It belongs on your own machine and
+# in an offline backup, nowhere else.
+tools/issuer_key.json
+tools/*_key.json
+tools/keys/
+*.key
+*.pem
+id_rsa*
+# tools/issuer_key.demo.json is the ONE exception and is committed on
+# purpose: it is a throwaway key so that sample-certificate.json and
+# sample-precommit.json verify on a fresh clone. Both verifier pages
+# say outright that the site is carrying a demo key and that a check
+# against it proves nothing. Never sign a real certificate with it.
+!tools/issuer_key.demo.json
+
+# --- 2. Issued certificates and pre-registrations ----------------------
+# tools/issued/ holds your own copy of every certificate issued, with
+# the holder's name, and register.jsonl lists them. That is personal
+# information about identifiable people and is governed by Quebec's
+# Law 25. It is your private archive. It is not part of the site, it
+# has no reason to be on a web server, and publishing it would be a
+# disclosure you cannot take back.
+tools/issued/
+# tools/precommits/ holds signed analysis plans and the hashes of
+# clients' raw data. Those are client records.
+tools/precommits/
+
+# --- 3. Client and research data ---------------------------------------
+# Anything a client sent you. Keep it out of the repository entirely,
+# including "just for a test".
+clients/
+data/
+raw/
+*.csv
+*.xlsx
+*.sav
+*.dta
+*.fastq
+*.fastq.gz
+*.bam
+*.vcf
+# The catalogue's own data file is generated and does belong here.
+!python/data.json
+!python/versions.json
+!python/*/data.json
+!python/*/versions.json
+
+# --- 4. Credentials and configuration ----------------------------------
+.env
+.env.*
+*.env
+credentials.json
+secrets.json
+.netrc
+.htpasswd
+*token*
+*secret*
+
+# --- 5. Build and editor noise -----------------------------------------
+node_modules/
+package-lock.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- 6. Not part of the site -------------------------------------------
+# A local development server. GitHub Pages serves static files and never
+# runs Python, so a copy in the repository does nothing except sit there
+# downloadable at ailink.ca/server.py. Keep it on your machine and out of
+# here. Ignoring it does not delete the copy already committed — run
+# `git rm server.py` once, the same as for the white paper below.
+server.py
+serve.py
+dev_server.py
+
+# tools/ holds the signing and checking scripts. They are not served
+# and they are not secret, so they may be committed if you want them
+# version-controlled — but then every file above under tools/ must
+# stay excluded. If you prefer to keep the repository to the website
+# alone, uncomment the next line.
+# tools/
+
+# --- 7. Retired files --------------------------------------------------
+# WhitePaper2.0.pdf belonged to FluBroad-Voice, which is no longer on
+# the site. Ignoring it here does NOT remove the copy already published:
+# delete it from the repository by hand, or it stays reachable at
+# ailink.ca/WhitePaper2.0.pdf with nothing linking to it.
+WhitePaper2.0.pdf

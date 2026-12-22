@@ -1,0 +1,87 @@
+window.TRANSLATIONS = {
+  en: {
+    nav_home: "Home", nav_python: "Python", nav_training: "Training", nav_review: "Review",
+    nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificates", nav_audit: "Audit",
+
+    eyebrow: "Line A &middot; Training",
+    head_title: "The material is free. The marking is the work.",
+    head_sub: "All hundred projects are open to anyone, in three languages, forever. What a class buys is someone sitting beside you who has run these analyses on real data and can tell you, that afternoon, where yours goes wrong.",
+    head_btn1: "See the material first", head_btn2: "Ask about a class",
+
+    how_title: "What a session looks like",
+    how1_t: "Walk through",
+    how1_b: "We take one project &mdash; the biology, the design decision behind it, the Python it needs. Fifteen to twenty minutes, no slides you could have read yourself.",
+    how2_t: "You write it",
+    how2_b: "You work the exercises in the browser or on your own data. Everything runs locally; nothing is uploaded, and no account is needed.",
+    how3_t: "Marked on the spot",
+    how3_b: "I read what you wrote while you are still in the room and say what is wrong with it and why. This is the part you cannot get from a video.",
+    own_t: "Bring your own data",
+    own_b: "From the third session on, labs usually stop using the sample datasets and bring a real one. That is the point at which the course stops being a course. If your data cannot leave the building, the whole thing runs offline on your machines.",
+
+    rate_title: "Rates",
+    rate_intro: "Per hour of teaching, in Canadian dollars, before taxes. Preparation of a session tailored to your data is quoted separately.",
+    rate_h1: "Format", rate_h2: "Taught by", rate_h3: "Rate",
+    rate_r1: "Individual, one to one",
+    rate_r2: "Lab or institution, up to 10 people",
+    rate_r3: "Lab or institution, 10 to 30 people",
+    rate_r4: "Lab or institution, 10 to 30 people",
+    rate_r5: "Over 30 people, split into classes",
+    rate_r6: "Over 30 people, split into classes",
+    rate_lr: "Liwei Rong", rate_asst: "Assistant instructor",
+    rate_pp: "/ person / hour", rate_ph: "/ hour", rate_pc: "/ class / hour",
+    rate_note: "A class is capped at 30. Beyond that the marking stops being real, and marking is what you are paying for.",
+    fund_t: "Public funding &mdash; where this actually stands",
+    fund_b: "Quebec employers with a payroll over $2M must spend 1% of it on training under the <em>Loi favorisant le d&eacute;veloppement et la reconnaissance des comp&eacute;tences de la main-d'&oelig;uvre</em>. Whether our invoice counts toward that 1% depends on AILINK holding an <em>agr&eacute;ment</em> from the Commission des partenaires du march&eacute; du travail, which is in progress and not yet granted. Until it is, please do not budget this as a claimable expense &mdash; ask us and we will tell you exactly where the application stands.",
+
+    cert_title: "What you leave with",
+    cert1_t: "A repository, not a PDF",
+    cert1_b: "Your real credential is the code you wrote and can run again. Everything from the course lands in your own Git repository, yours to show an employer or a reviewer.",
+    cert2_t: "A signed certificate, verifiable offline",
+    cert2_b: "On completion we issue a signed certificate file. Anyone can check it against our public key on this site &mdash; there is no directory of students, no database and nothing to look you up in.",
+    cert2_link: "Verify a certificate &rarr;",
+    footer_license: "Code MIT &middot; Content CC BY 4.0"
+  },
+
+  fr: {
+    nav_home: "Accueil", nav_python: "Python", nav_training: "Formation", nav_review: "R&eacute;vision",
+    nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificats", nav_audit: "Audit",
+
+    eyebrow: "Volet A &middot; Formation",
+    head_title: "Le mat&eacute;riel est gratuit. La correction, c'est le travail.",
+    head_sub: "Les cent projets sont ouverts &agrave; tous, en trois langues, pour toujours. Ce qu'un cours vous apporte, c'est quelqu'un assis &agrave; c&ocirc;t&eacute; de vous qui a men&eacute; ces analyses sur de vraies donn&eacute;es et qui peut vous dire, l'apr&egrave;s-midi m&ecirc;me, o&ugrave; les v&ocirc;tres d&eacute;raillent.",
+    head_btn1: "Voir d'abord le mat&eacute;riel", head_btn2: "Informez-vous sur un cours",
+
+    how_title: "&Agrave; quoi ressemble une s&eacute;ance",
+    how1_t: "On parcourt",
+    how1_b: "Nous prenons un projet &mdash; la biologie, la d&eacute;cision de conception qui le sous-tend, le Python qu'il exige. Quinze &agrave; vingt minutes, sans diapositives que vous auriez pu lire seul.",
+    how2_t: "Vous l'&eacute;crivez",
+    how2_b: "Vous faites les exercices dans le navigateur ou sur vos propres donn&eacute;es. Tout s'ex&eacute;cute localement ; rien n'est t&eacute;l&eacute;vers&eacute; et aucun compte n'est requis.",
+    how3_t: "Corrig&eacute; sur place",
+    how3_b: "Je lis ce que vous avez &eacute;crit pendant que vous &ecirc;tes encore dans la salle et je vous dis ce qui ne va pas et pourquoi. C'est la partie qu'aucune vid&eacute;o ne remplace.",
+    own_t: "Apportez vos propres donn&eacute;es",
+    own_b: "D&egrave;s la troisi&egrave;me s&eacute;ance, les laboratoires abandonnent g&eacute;n&eacute;ralement les jeux de donn&eacute;es d'exemple et en apportent un vrai. C'est le moment o&ugrave; le cours cesse d'&ecirc;tre un cours. Si vos donn&eacute;es ne peuvent pas sortir du b&acirc;timent, tout fonctionne hors ligne sur vos machines.",
+
+    rate_title: "Tarifs",
+    rate_intro: "Par heure d'enseignement, en dollars canadiens, avant taxes. La pr&eacute;paration d'une s&eacute;ance adapt&eacute;e &agrave; vos donn&eacute;es est devis&eacute;e s&eacute;par&eacute;ment.",
+    rate_h1: "Format", rate_h2: "Enseign&eacute; par", rate_h3: "Tarif",
+    rate_r1: "Particulier, en t&ecirc;te-&agrave;-t&ecirc;te",
+    rate_r2: "Laboratoire ou &eacute;tablissement, jusqu'&agrave; 10 personnes",
+    rate_r3: "Laboratoire ou &eacute;tablissement, 10 &agrave; 30 personnes",
+    rate_r4: "Laboratoire ou &eacute;tablissement, 10 &agrave; 30 personnes",
+    rate_r5: "Plus de 30 personnes, r&eacute;parties en classes",
+    rate_r6: "Plus de 30 personnes, r&eacute;parties en classes",
+    rate_lr: "Liwei Rong", rate_asst: "Instructeur adjoint",
+    rate_pp: "/ personne / heure", rate_ph: "/ heure", rate_pc: "/ classe / heure",
+    rate_note: "Une classe est plafonn&eacute;e &agrave; 30 personnes. Au-del&agrave;, la correction cesse d'&ecirc;tre r&eacute;elle, et c'est la correction que vous payez.",
+    fund_t: "Financement public &mdash; o&ugrave; en sont vraiment les choses",
+    fund_b: "Les employeurs qu&eacute;b&eacute;cois dont la masse salariale d&eacute;passe 2 M$ doivent y consacrer 1 % &agrave; la formation, en vertu de la <em>Loi favorisant le d&eacute;veloppement et la reconnaissance des comp&eacute;tences de la main-d'&oelig;uvre</em>. Que notre facture compte ou non dans ce 1 % d&eacute;pend de l'obtention par AILINK d'un <em>agr&eacute;ment</em> de la Commission des partenaires du march&eacute; du travail, demande en cours et pas encore accord&eacute;e. D'ici l&agrave;, ne budg&eacute;tez pas cette d&eacute;pense comme admissible &mdash; demandez-nous et nous vous dirons exactement o&ugrave; en est la demande.",
+
+    cert_title: "Ce que vous en rapportez",
+    cert1_t: "Un d&eacute;p&ocirc;t de code, pas un PDF",
+    cert1_b: "Votre vrai titre, c'est le code que vous avez &eacute;crit et que vous pouvez r&eacute;ex&eacute;cuter. Tout ce qui sort du cours aboutit dans votre propre d&eacute;p&ocirc;t Git, que vous pouvez montrer &agrave; un employeur ou &agrave; un &eacute;valuateur.",
+    cert2_t: "Un certificat sign&eacute;, v&eacute;rifiable hors ligne",
+    cert2_b: "&Agrave; la fin du cours, nous &eacute;mettons un fichier de certificat sign&eacute;. N'importe qui peut le v&eacute;rifier avec notre cl&eacute; publique sur ce site &mdash; il n'existe aucun annuaire d'&eacute;tudiants, aucune base de donn&eacute;es et rien o&ugrave; vous rechercher.",
+    cert2_link: "V&eacute;rifier un certificat &rarr;",
+    footer_license: "Code MIT &middot; Contenu CC BY 4.0"
+  }
+};

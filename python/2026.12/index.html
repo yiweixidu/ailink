@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 Python projects for life science research</title>
+<meta name="description" content="100 Python projects for medical and life science researchers, in Chinese, English and French.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* the ailink.ca palette. The chrome carries the brand; the reading
+     surface stays a calm solid colour, because this page is worked in
+     for hours and a photographic background behind an exercise is noise. */
+  --bg:#f8fafc; --panel:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --accent:#1e3a8a; --accent-hover:#172554; --accent-soft:#e0f2fe; --lock:#94a3b8;
+  --free:#0d9488; --warn:#b4690e; --brand-red:#dc2626;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f172a;--panel:#1a2437;--ink:#e6ecf3;--muted:#94a3b8;--line:#2a3750;
+        --accent:#7ba3f0;--accent-hover:#9cb9f5;--accent-soft:#1c2c4d;--lock:#64748b;
+        --free:#2dd4bf;--warn:#e3a008;}
+}
+/* ---- site bar: the same navy bar as the rest of ailink.ca ---- */
+.navbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:12px;padding:14px 24px;background:#1e3a8a;position:sticky;top:0;z-index:100;
+  border-bottom:1px solid #2d4a7a;box-shadow:0 10px 15px -3px rgb(0 0 0 / .05)}
+.navbar .logo{font-size:1.55rem;font-weight:700;color:#fff;letter-spacing:-.01em;
+  text-decoration:none;line-height:1}
+.navbar .logo span{color:#dc2626}
+.navlinks{display:flex;gap:26px;font-weight:500;font-size:14.5px;align-items:center;
+  flex-wrap:wrap}
+.navlinks a{color:rgba(255,255,255,.85);text-decoration:none}
+.navlinks a:hover{color:#fff}
+.navlinks a.here{color:#fff;border-bottom:2px solid #dc2626;padding-bottom:2px}
+@media (max-width:620px){
+  .navbar{padding:12px 18px}
+  .navlinks{gap:16px;font-size:13.5px;width:100%}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+header{padding:40px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin:0 0 10px}
+h1{font-size:clamp(25px,4.2vw,38px);line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+.langbar{display:flex;gap:4px;margin-bottom:22px}
+.langbar button{font:inherit;font-size:13px;padding:5px 13px;border:1px solid var(--line);
+  background:var(--panel);color:var(--muted);border-radius:99px;cursor:pointer}
+.langbar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+/* the four stat groups are separate spans with no separator of their own:
+   without this they ran together as "10 modulesestimated 486 hours" */
+.stats{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;
+  color:var(--muted);font-size:14px}
+.stats span{display:inline-flex;gap:5px;align-items:baseline}
+.stats b{color:var(--ink);font-size:15px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .n{color:var(--lock);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.sub{color:var(--muted);font-size:14.5px;max-width:72ch;margin:0 0 22px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px}
+.mod{text-align:left;font:inherit;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:14px 15px;cursor:pointer;transition:border-color .12s,transform .12s}
+.mod:hover{border-color:var(--accent);transform:translateY(-1px)}
+.mod[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.mod .id{font:600 11.5px/1 var(--mono);color:var(--accent);letter-spacing:.06em}
+.mod .nm{font-weight:600;margin:7px 0 5px;font-size:15px}
+.mod .ds{font-size:12.8px;color:var(--muted);line-height:1.55}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+input[type=search],select,input[type=text]{font:inherit;font-size:14px;padding:8px 11px;
+  border:1px solid var(--line);border-radius:9px;background:var(--panel);color:inherit}
+input[type=search]{flex:1 1 230px;min-width:160px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;padding:8px 14px;border:0;background:var(--panel);
+  color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:11px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px}
+.tile .l{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.tile .n{font-size:26px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+  cursor:pointer;display:flex;flex-direction:column;gap:7px;text-align:left;font:inherit;
+  color:inherit;transition:border-color .12s,transform .12s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card.done{border-left:3px solid var(--free)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .pid{font:600 11.5px/1 var(--mono);color:var(--lock);letter-spacing:.05em}
+.card h3{font-size:15px;margin:0;line-height:1.4;font-weight:600}
+.card .alt{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+.card .sm{font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.55}
+.card .foot{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:9px;align-items:center}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);
+  color:var(--accent);white-space:nowrap}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.free{color:var(--free);background:color-mix(in srgb,var(--free) 14%,transparent)}
+.pill.open{color:var(--accent);background:var(--accent-soft)}
+.pill.lock{color:var(--lock);background:color-mix(in srgb,var(--lock) 14%,transparent)}
+.lv{font-size:11.5px;color:var(--warn);letter-spacing:.5px}
+.hrs{font-size:11.5px;color:var(--muted)}
+.empty{color:var(--muted);padding:34px 0;text-align:center}
+dialog{border:0;border-radius:14px;padding:0;max-width:820px;width:calc(100% - 28px);
+  background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.26)}
+dialog::backdrop{background:rgba(10,14,20,.56)}
+.dlg{padding:26px 28px 32px;max-height:86vh;overflow:auto}
+.dlg .x{position:sticky;top:0;float:right;font:inherit;font-size:22px;line-height:1;border:0;
+  background:transparent;color:var(--muted);cursor:pointer;padding:0 2px}
+.dlg h3{font-size:19px;margin:2px 0 4px;padding-right:30px;line-height:1.35}
+.dlg .altt{color:var(--muted);font-size:14px;margin:0 0 12px}
+.dlg h5{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);
+  margin:22px 0 7px;font-weight:700}
+.dlg p,.dlg li{font-size:14.6px;line-height:1.75}
+.dlg ol,.dlg ul{padding-left:20px;margin:0}
+.dlg li{margin-bottom:5px}
+.dlg .meta{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 4px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;
+  overflow:auto;font:12.6px/1.62 var(--mono);margin:0;max-height:460px}
+.codehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  margin:22px 0 7px;flex-wrap:wrap}
+.codehead h5{margin:0}
+.codehead .r{font-size:11.5px;color:var(--muted)}
+.copy{font:inherit;font-size:12px;padding:3px 11px;border:1px solid var(--line);
+  border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:6px 0 0;
+  background:var(--bg)}
+details.ans[open]{padding-bottom:10px}
+details.ans>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding:7px 0;
+  list-style:none;font-weight:600}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.ans[open]>summary::before{content:"▾ "}
+details.ans p{font-size:13.8px;margin:0;color:var(--muted);line-height:1.7}
+.qlist{counter-reset:qq;padding:0;margin:0;list-style:none}
+.qlist>li{counter-increment:qq;position:relative;padding-left:30px;margin-bottom:14px}
+.qlist>li::before{content:counter(qq);position:absolute;left:0;top:2px;width:21px;height:21px;
+  border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 11.5px/21px var(--mono);
+  text-align:center}
+.qlist .t{font-size:14.4px;line-height:1.7}
+.kp{padding-left:19px;margin:0}
+.kp li{font-size:14.2px;margin-bottom:4px;line-height:1.65}
+.kp code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+  font:12.3px var(--mono)}
+textarea.write{display:block;width:100%;margin:7px 0 0;border:1px solid var(--line);
+  border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;
+  padding:9px 12px;resize:vertical;min-height:74px;line-height:1.7}
+textarea.write:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.saved{font-size:11.5px;color:var(--free);margin:4px 0 0;min-height:1.2em}
+.saved:empty{min-height:0}
+/* code bench */
+.bench{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:9px 0 0;
+  background:var(--panel)}
+.bench .bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 13px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bench .pt{font:600 11.5px/1 var(--mono);color:var(--accent);letter-spacing:.04em}
+.bench .st{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.st.idle{color:var(--muted);background:color-mix(in srgb,var(--lock) 13%,transparent)}
+.st.run{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.st.pass{color:var(--free);background:color-mix(in srgb,var(--free) 14%,transparent)}
+.st.fail{color:#c0392b;background:color-mix(in srgb,#c0392b 13%,transparent)}
+@media (prefers-color-scheme:dark){.st.fail{color:#f06a6a}}
+.bench textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:12.8px/1.65 var(--mono);padding:12px 13px;
+  resize:vertical;min-height:110px;tab-size:4}
+.bench textarea:focus{outline:2px solid var(--accent);outline-offset:-2px}
+/* named .bbar, not .bar: .bar is the progress bar, whose height:6px
+   applied here too and clipped Run/Copy/Reset to a sliver */
+.bench .bbar{display:flex;gap:7px;padding:9px 13px;align-items:center;flex-wrap:wrap}
+.bench .bbar .grow{flex:1}
+.bench button{font:inherit;font-size:12.5px;padding:5px 14px;border-radius:7px;
+  border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.bench button.primary{background:var(--accent);border-color:var(--accent);color:#fff;
+  font-weight:600}
+.bench button:disabled{opacity:.5;cursor:default}
+.bench pre.out{margin:0;border-top:1px solid var(--line);border-radius:0;max-height:220px;
+  font-size:12.3px;white-space:pre-wrap;word-break:break-word}
+.bench pre.out:empty{display:none}
+.bench .why{font-size:12.5px;color:var(--muted);padding:0 13px 10px;margin:0;line-height:1.6}
+.hint{font-size:12.6px;color:var(--muted);margin:4px 0 0;font-style:italic}
+.exfile{font:12.3px var(--mono);color:var(--accent);background:var(--accent-soft);
+  padding:2px 8px;border-radius:6px}
+.secnote{font-size:12.6px;color:var(--muted);margin:0 0 9px}
+.note{background:var(--accent-soft);border-left:3px solid var(--warn);padding:11px 14px;
+  border-radius:0 8px 8px 0;font-size:14px;line-height:1.7}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:600;padding:10px 24px;
+  border-radius:40px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:600}
+.btn.ghost:hover{background:var(--accent-soft)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:18px;
+  border-top:1px solid var(--line);flex-wrap:wrap}
+.bar{flex:1;min-width:140px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+label.done-cb{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:7px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.v{font:600 13px var(--mono);white-space:nowrap;color:var(--accent)}
+.banner{margin:0;padding:11px 20px;background:color-mix(in srgb,var(--warn) 14%,transparent);
+  border-bottom:1px solid var(--line);color:var(--ink);font-size:13.6px;line-height:1.6}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.4em}
+.msg.ok{color:var(--free)} .msg.err{color:#c0392b}
+@media (prefers-color-scheme:dark){.msg.err{color:#f06a6a}}
+footer{padding:34px 0 60px;color:var(--muted);font-size:13.4px;line-height:1.75}
+footer p{max-width:76ch;margin:0 0 13px}
+footer strong{color:var(--ink)}
+/* ---- a full-height dialog needs a way back at both ends ---- */
+.dlgbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:-4px 0 14px}
+.dlgfoot{margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.dlgbar .x{position:static}
+button.back{font:600 13px/1 var(--sans);color:var(--accent-deep);
+  background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;
+  padding:9px 16px;cursor:pointer}
+button.back:hover{background:#e0e7ff}
+.notrans{font:13px/1.6 var(--sans);color:#92400e;background:#fffbeb;
+  border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+/* ---- edition bar: which revision of the catalogue this is ---- */
+#editionbar:empty{display:none}
+.edbar{padding:10px 24px;font-size:13.5px;line-height:1.6;
+  border-bottom:1px solid var(--line);background:var(--accent-soft);color:var(--ink)}
+.edbar.old{background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.edbar .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;
+  gap:6px 14px;align-items:baseline}
+.edbar b{font-weight:600}
+.edbar a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.edbar .vers{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:620px){.edbar .vers{margin-left:0}}
+.permalink{font:12px/1.6 var(--mono);color:var(--muted);word-break:break-all;
+  margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.permalink a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="../index.html">AILINK<span>.</span></a>
+  <div class="navlinks">
+    <a href="../index.html" data-t="nav_home"></a>
+    <a class="here" href="./" data-t="nav_catalogue"></a>
+    <a href="../training.html" data-t="nav_training"></a>
+    <a href="../certificate.html" data-t="nav_certificate"></a>
+  </div>
+</nav>
+<div id="editionbar"></div>
+<div class="wrap">
+  <header>
+    <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section id="modules">
+    <h2><span class="n">01</span><span data-t="sec_modules"></span></h2>
+    <p class="sub" data-t="sec_modules_sub"></p>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <section id="projects">
+    <h2><span class="n">02</span><span data-t="sec_projects"></span></h2>
+    <p class="sub" data-t="sec_projects_sub"></p>
+    <div class="tools">
+      <input type="search" id="q">
+      <select id="fmod"></select>
+      <select id="fskill"></select>
+      <select id="flevel"></select>
+      <div class="seg" id="seg"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-t="empty"></p>
+  </section>
+
+  <section id="notebook">
+    <h2><span class="n">03</span><span data-t="sec_notebook"></span></h2>
+    <p class="sub" data-t="sec_notebook_sub"></p>
+    <div class="cards" id="nbstats"></div>
+    <div class="tools" style="margin-top:18px">
+      <button class="btn" id="nbexport" data-t="nb_export"></button>
+      <label class="btn ghost" for="nbfile" data-t="nb_import"
+             style="cursor:pointer"></label>
+      <input type="file" id="nbfile" accept="application/json,.json" hidden>
+      <button class="btn ghost" id="clear" data-t="clear_btn"></button>
+    </div>
+    <p class="msg" id="nbmsg"></p>
+  </section>
+
+
+  <section id="updates">
+    <h2><span class="n">05</span><span data-t="sec_updates"></span></h2>
+    <p class="sub" data-t="sec_updates_sub"></p>
+    <table><thead><tr><th data-t="col_version"></th><th data-t="col_content"></th></tr></thead>
+      <tbody id="changelog"></tbody></table>
+  </section>
+
+  <footer>
+    <p><strong data-t="ethics_h"></strong> <span data-t="ethics_b"></span></p>
+    <p><strong data-t="medical_h"></strong> <span data-t="medical_b"></span></p>
+    <p><strong data-t="db_h"></strong> <span data-t="db_b"></span></p>
+  </footer>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+
+<script>
+(() => {
+"use strict";
+const LANGS = ["zh", "en", "fr"];
+const HTML_LANG = {zh: "zh", en: "en", fr: "fr"};
+let LANG = (() => {
+  const saved = localStorage.getItem("medpy.lang");
+  if (LANGS.includes(saved)) return saved;
+  const want = (navigator.languages || [navigator.language || "zh"]).map(l => l.toLowerCase());
+  for (const l of want) {
+    if (l.startsWith("zh")) return "zh";
+    if (l.startsWith("fr")) return "fr";
+    if (l.startsWith("en")) return "en";
+  }
+  return "zh";
+})();
+
+let DATA = null, done = new Set();
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Teaching text contains function names in backticks. Escape everything first,
+// then turn `x` into <code>x</code> — so the only markup that can reach the DOM
+// is the <code> tag this function writes itself.
+const md = s => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
+const i = () => LANGS.indexOf(LANG);
+const T = key => (DATA.ui[key] || [key, key, key])[i()];
+const skill = key => (DATA.skill_labels[key] || [key, key, key])[i()];
+
+// A project carries a Chinese title plus an English and a French one.
+// The secondary line never shows Chinese to a reader who did not ask for it:
+// in zh it is the English title, because the technical vocabulary is English
+// anyway; in fr it is also the English title, which a French-speaking lab
+// reads in the literature; in en there is no secondary line to add.
+const title = p => LANG === "zh" ? p.title : (LANG === "fr" ? p.title_fr : p.title_en);
+const subtitle = p => LANG === "en" ? "" : p.title_en;
+const summary = p => LANG === "zh" ? p.summary
+                   : (LANG === "fr" ? p.summary_fr : p.summary_en);
+// The teaching layer is translated project by project, so a field may have an
+// English and French version or may not yet. bf() takes the reader's language
+// when it exists and falls back to the Chinese rather than showing a blank:
+// a half-translated project reads oddly, an empty one reads as broken.
+const bf = (body, name) => {
+  if (!body) return undefined;
+  if (LANG !== "zh") {
+    const t = body[name + "_" + LANG];
+    if (t !== undefined && t !== null && t !== "" &&
+        !(Array.isArray(t) && !t.length)) return t;
+  }
+  return body[name];
+};
+
+// A project's foreign edition is complete only when its prose carries over.
+// Until it is translated, the reader sees the Chinese original, and must be
+// told so rather than left to work it out from the page.
+const untranslated = body =>
+  LANG !== "zh" && !(body && body["design_" + LANG]);
+
+const modName = m => LANG === "zh" ? m.zh : (LANG === "fr" ? m.fr : m.en);
+const modDesc = m => LANG === "zh" ? m.desc : (LANG === "fr" ? m.desc_fr : m.desc_en);
+
+const state = {mod: "", skill: "", level: "", q: "", show: "all"};
+
+// ---------- storage ----------
+const load = () => {
+  try { done = new Set(JSON.parse(localStorage.getItem("medpy.done") || "[]")); } catch { done = new Set(); }
+};
+// localStorage throws, it does not merely return junk: private browsing, a
+// blocked-cookie setting and a full quota all raise. A failed save must not
+// take the page down with it — the content stays readable for this session and
+// the visitor is told the record will not survive a reload.
+let storageWarned = false;
+function store(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    if (!storageWarned) {
+      storageWarned = true;
+      warn(T("no_storage"));
+    }
+    return false;
+  }
+}
+const saveDone = () => store("medpy.done", JSON.stringify([...done]));
+
+// ---------- rendering ----------
+// Every project ships with its body, so everything is readable. The helper
+// stays because the filters and the counters are written in terms of it.
+const readable = p => Boolean(p.body);
+
+function warn(text) {
+  let box = document.getElementById("banner");
+  if (!box) {
+    box = document.createElement("p");
+    box.id = "banner";
+    box.className = "banner";
+    document.querySelector("header").insertAdjacentElement("afterend", box);
+  }
+  box.textContent = text;
+}
+
+function applyStaticText() {
+  document.documentElement.lang = HTML_LANG[LANG];
+  document.querySelectorAll("[data-t]").forEach(el => {
+    el.textContent = T(el.dataset.t);
+  });
+  document.getElementById("eyebrow").textContent = T("site_tag");
+  document.getElementById("h1").textContent = T("site_title");
+  document.getElementById("lede").textContent = T("site_intro");
+  document.title = T("site_title");
+  const q = document.getElementById("q");
+  q.placeholder = T("search_ph"); q.setAttribute("aria-label", T("search_ph"));
+}
+
+function renderLangbar() {
+  document.getElementById("langbar").innerHTML = LANGS.map((l, n) =>
+    `<button data-l="${l}" aria-pressed="${l === LANG}">${esc(DATA.ui.lang_name[n])}</button>`
+  ).join("");
+}
+
+function renderStats() {
+  const hours = DATA.projects.reduce((a, p) => a + p.hours, 0);
+  const unit = T("stat_unit");
+  const el = document.getElementById("stats");
+  el.innerHTML =
+    `<span><b>100</b> ${esc(T("stat_projects"))} · <b>10</b> ${esc(T("stat_modules"))}</span>` +
+    `<span>${esc(T("stat_hours"))} <b>${hours}</b> ${esc(T("stat_hours_unit"))}</span>` +
+    `<span>${esc(T("stat_done"))} <b>${done.size}</b> ${esc(unit)}</span>` +
+    `<span>${esc(T("stat_version"))} <b>${esc(DATA.version)}</b> · ` +
+    `${esc(T("stat_next"))} ${esc(DATA.next_update)}</span>`;
+}
+
+function renderModules() {
+  document.getElementById("mods").innerHTML = DATA.modules.map(m => {
+    const n = DATA.projects.filter(p => p.module === m.id && readable(p)).length;
+    return `<button class="mod" data-m="${m.id}" aria-pressed="${state.mod === m.id}">
+      <span class="id">${esc(m.id)} · ${n}/10</span>
+      <div class="nm">${esc(modName(m))}</div>
+      <div class="ds">${esc(modDesc(m))}</div></button>`;
+  }).join("");
+}
+
+function renderFilters() {
+  const keep = {fmod: state.mod, fskill: state.skill, flevel: state.level};
+  document.getElementById("fmod").innerHTML =
+    `<option value="">${esc(T("all_modules"))}</option>` +
+    DATA.modules.map(m => `<option value="${m.id}">${esc(m.id)} · ${esc(modName(m))}</option>`).join("");
+  const used = [...new Set(DATA.projects.flatMap(p => p.skills))]
+    .sort((a, b) => skill(a).localeCompare(skill(b), LANG));
+  document.getElementById("fskill").innerHTML =
+    `<option value="">${esc(T("all_skills"))}</option>` +
+    used.map(s => `<option value="${esc(s)}">${esc(skill(s))}</option>`).join("");
+  document.getElementById("flevel").innerHTML =
+    `<option value="">${esc(T("all_levels"))}</option>` +
+    [1, 2, 3].map(l => `<option value="${l}">${esc(T("level" + l))}</option>`).join("");
+  document.getElementById("fmod").value = keep.fmod;
+  document.getElementById("fskill").value = keep.fskill;
+  document.getElementById("flevel").value = keep.flevel;
+  document.getElementById("fmod").setAttribute("aria-label", T("filter_module"));
+  document.getElementById("fskill").setAttribute("aria-label", T("filter_skill"));
+  document.getElementById("flevel").setAttribute("aria-label", T("filter_level"));
+  document.getElementById("seg").innerHTML =
+    [["all", "show_all"], ["open", "show_open"], ["done", "show_done"]].map(([v, k]) =>
+      `<button data-s="${v}" aria-pressed="${state.show === v}">${esc(T(k))}</button>`).join("");
+}
+
+function matches(p) {
+  if (state.mod && p.module !== state.mod) return false;
+  if (state.skill && !p.skills.includes(state.skill)) return false;
+  if (state.level && p.level !== +state.level) return false;
+  if (state.show === "open" && !readable(p)) return false;
+  if (state.show === "done" && !done.has(p.id)) return false;
+  if (state.q) {
+    const hay = [p.id, p.title, p.title_en, p.title_fr, p.summary, p.summary_en,
+                 p.summary_fr, p.libs, ...p.skills.map(skill)].join(" ").toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function renderGrid() {
+  const list = DATA.projects.filter(matches);
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("grid").innerHTML = list.map(p => {
+    const pill = `<span class="pill free">${esc(T("badge_free"))}</span>`;
+    return `<button class="card${done.has(p.id) ? " done" : ""}" data-p="${p.id}">
+      <div class="top"><span class="pid">${esc(p.id)}</span>${pill}</div>
+      <h3>${esc(title(p))}</h3>
+      ${subtitle(p) ? `<p class="alt">${esc(subtitle(p))}</p>` : ""}
+      <p class="sm">${esc(summary(p))}</p>
+      <div class="foot">
+        <span class="lv">${"★".repeat(p.level)}</span>
+        <span class="hrs">${esc(T("about_hours"))} ${p.hours} ${esc(T("hours_unit"))}</span>
+        ${p.skills.slice(0, 3).map(s => `<span class="tag">${esc(skill(s))}</span>`).join("")}
+      </div></button>`;
+  }).join("");
+}
+
+function renderChangelog() {
+  document.getElementById("changelog").innerHTML = DATA.changelog.map(c => {
+    const planned = c.when > DATA.built.slice(0, 7);
+    return `<tr><td class="v">${esc(c.version)}<br>
+      <span style="font-weight:400;color:var(--muted)">${esc(c.when)}${
+        planned ? " · " + esc(T("planned")) : ""}</span></td>
+      <td>${esc(c.text[i()])}</td></tr>`;
+  }).join("");
+}
+
+// ---------- the code bench ----------
+// Pyodide is about 12 MB. It is fetched only when a visitor first presses Run,
+// so a reader who never opens a drill downloads none of it. One interpreter is
+// shared by every drill for the rest of the visit.
+const PYODIDE_VERSION = "0.29.5";
+const PYODIDE_URL = `https://cdn.jsdelivr.net/npm/pyodide@${PYODIDE_VERSION}/`;
+let pyodidePromise = null;
+
+function loadPyodide_() {
+  if (pyodidePromise) return pyodidePromise;
+  pyodidePromise = (async () => {
+    const mod = await import(PYODIDE_URL + "pyodide.mjs");
+    const py = await mod.loadPyodide({indexURL: PYODIDE_URL});
+    return py;
+  })().catch(err => {
+    pyodidePromise = null;            // let the next press try again
+    throw err;
+  });
+  return pyodidePromise;
+}
+
+const benchKey = (pid, kind, n) => `medpy.${kind}.${pid}.${n}`;
+const writeKey = (pid, n) => `medpy.written.${pid}.${n}`;
+
+async function runDrill(source, check, ui) {
+  ui.status("run", T("bench_loading"));
+  ui.out("");
+  let py;
+  try {
+    py = await loadPyodide_();
+  } catch {
+    ui.status("fail", T("bench_offline_tag"));
+    ui.out(T("bench_offline"));
+    return;
+  }
+  ui.status("run", T("bench_running"));
+
+  // Each run gets its own namespace, so a name left over from a previous
+  // attempt cannot make a later one pass.
+  const printed = [];
+  py.setStdout({batched: line => printed.push(line)});
+  py.setStderr({batched: line => printed.push(line)});
+  const namespace = py.globals.get("dict")();
+  try {
+    await py.runPythonAsync(source, {globals: namespace});
+  } catch (err) {
+    ui.status("fail", T("bench_error"));
+    ui.out((printed.join("\n") + "\n" + tidyTrace(String(err))).trim());
+    namespace.destroy();
+    return;
+  }
+  try {
+    await py.runPythonAsync(check, {globals: namespace});
+    ui.status("pass", T("bench_pass"));
+    ui.out((printed.join("\n") || T("bench_pass_note")).trim());
+  } catch (err) {
+    ui.status("fail", T("bench_not_yet"));
+    ui.out((printed.join("\n") + "\n" + tidyTrace(String(err))).trim());
+  } finally {
+    namespace.destroy();
+  }
+}
+
+// Pyodide tracebacks carry frames from its own loader that mean nothing to a
+// student. Keep the last few lines, which hold the assertion message.
+function tidyTrace(text) {
+  const lines = text.split("\n").filter(l => l.trim() && !/pyodide|_pyodide|<exec>/.test(l));
+  return lines.slice(-4).join("\n");
+}
+
+function readSaved(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+// One component serves both kinds of code space: the knowledge-point drills
+// (which run here) and the project problems (which may or may not, depending on
+// whether their check needs the scientific stack). `kind` keys the saved work
+// so a drill and a problem of the same number never overwrite each other.
+function benchHTML(pid, items, kind, exerciseFile) {
+  return items.map((d, idx) => {
+    const n = idx + 1;
+    const key = benchKey(pid, kind, n);
+    const saved = readSaved(key);
+    const label = d.point || `${pid} #${n}`;
+    const canRun = Boolean(d.check);
+    return `<div class="bench" data-bench="${n}" data-kind="${kind}">
+      <div class="bhead">
+        <span class="pt">${esc(label)}</span>
+        <span class="st idle" data-st>${esc(T(canRun ? "bench_idle" : "bench_draft"))}</span>
+      </div>
+      <p class="why" style="padding-top:10px">${md(d.task)}</p>
+      ${d.hint ? `<p class="hint" style="padding:0 13px 2px">${esc(T("show_hint"))}: ${md(d.hint)}</p>` : ""}
+      <textarea spellcheck="false" aria-label="${esc(label)}"
+        >${esc(saved !== null ? saved : d.starter)}</textarea>
+      <div class="bbar">
+        ${canRun ? `<button class="primary" data-run>${esc(T("bench_run"))}</button>` : ""}
+        <button data-copy-code>${esc(T("copy"))}</button>
+        <button data-reset>${esc(T("bench_reset"))}</button>
+        <span class="grow"></span>
+        <span class="hint" style="margin:0">${
+          canRun ? esc(T("bench_local"))
+                 : esc(T("bench_run_locally")) + (exerciseFile
+                     ? ` <span class="exfile">${esc(exerciseFile)}</span>` : "")}</span>
+      </div>
+      <pre class="out" data-out></pre>
+    </div>`;
+  }).join("");
+}
+
+function wireBench(pid, items, kind, root) {
+  root.querySelectorAll(`[data-bench][data-kind="${kind}"]`).forEach(box => {
+    const n = Number(box.dataset.bench);
+    const drill = items[n - 1];
+    const key = benchKey(pid, kind, n);
+    const area = box.querySelector("textarea");
+    const badge = box.querySelector("[data-st]");
+    const outEl = box.querySelector("[data-out]");
+    const runBtn = box.querySelector("[data-run]");
+    const idleLabel = () => T(drill.check ? "bench_idle" : "bench_draft");
+    const ui = {
+      status(kind, text) { badge.className = `st ${kind}`; badge.textContent = text; },
+      out(text) { outEl.textContent = text; },
+    };
+
+    // Tab should indent, not jump out of the editor.
+    area.addEventListener("keydown", e => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const {selectionStart: a, selectionEnd: b, value} = area;
+        area.value = value.slice(0, a) + "    " + value.slice(b);
+        area.selectionStart = area.selectionEnd = a + 4;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && runBtn) runBtn.click();
+    });
+    area.addEventListener("input", () => {
+      store(key, area.value);
+      renderNotebook();
+      if (badge.className !== "st idle") ui.status("idle", idleLabel());
+    });
+    if (runBtn) {
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        try {
+          await runDrill(area.value, drill.check, ui);
+        } finally {
+          runBtn.disabled = false;
+        }
+      });
+    }
+    box.querySelector("[data-copy-code]").addEventListener("click", async e => {
+      const button = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(area.value);
+        button.textContent = T("copied");
+      } catch {
+        button.textContent = T("copy_manual");
+      }
+      setTimeout(() => { button.textContent = T("copy"); }, 1600);
+    });
+    box.querySelector("[data-reset]").addEventListener("click", () => {
+      area.value = drill.starter;
+      store(key, area.value);
+      ui.status("idle", idleLabel());
+      ui.out("");
+    });
+  });
+}
+
+// Written answers save as the student types, with a one-second settle so the
+// browser is not written to on every keystroke.
+function wireWritten(pid, root) {
+  root.querySelectorAll("[data-write]").forEach(area => {
+    const n = Number(area.dataset.write);
+    const flag = root.querySelector(`[data-saved="${n}"]`);
+    let timer = null;
+    area.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (store(writeKey(pid, n), area.value)) {
+          renderNotebook();
+          flag.textContent = T("saved_here");
+          setTimeout(() => { flag.textContent = ""; }, 1800);
+        }
+      }, 1000);
+    });
+    // and once more on the way out, so a fast close does not lose the last words
+    area.addEventListener("blur", () => {
+      clearTimeout(timer);
+      store(writeKey(pid, n), area.value);
+    });
+  });
+}
+
+// ---------- detail dialog ----------
+const dlg = document.getElementById("dlg");
+
+function detail(p) {
+  const body = p.body;
+  const meta = `<div class="meta">
+      <span class="pid" style="font-size:11.5px">${esc(p.id)}</span>
+      <span class="lv">${"★".repeat(p.level)}</span>
+      <span class="hrs">${esc(T("about_hours"))} ${p.hours} ${esc(T("hours_unit"))}</span>
+      ${p.skills.map(s => `<span class="tag">${esc(skill(s))}</span>`).join("")}
+      <span class="tag" style="font-family:var(--mono);font-size:11px">${esc(p.libs)}</span>
+    </div>`;
+
+  // Every project carries its body. This branch should be unreachable; it
+  // exists so a truncated data.json degrades to the summary instead of a blank.
+  if (!body) {
+    return `<button class="x" aria-label="close">×</button>
+      <h3>${esc(title(p))}</h3>${subtitle(p) ? `<p class="altt">${esc(subtitle(p))}</p>` : ""}${meta}
+      <h5>${esc(T("card_lead"))}</h5><p>${esc(summary(p))}</p>`;
+  }
+
+  const runnable = Boolean(body.code_file);
+  const marked = done.has(p.id);
+  const pct = Math.round(done.size / DATA.projects.length * 100);
+  return `<div class="dlgbar">
+      <button class="back" data-close type="button">${esc(T("back_to_list"))}</button>
+      <button class="x" aria-label="close">×</button>
+    </div>
+    ${untranslated(body) ? `<p class="notrans">${esc(T("not_translated"))}</p>` : ""}
+    <h3>${esc(title(p))}</h3>${subtitle(p) ? `<p class="altt">${esc(subtitle(p))}</p>` : ""}${meta}
+    <h5>${esc(T("b_question"))}</h5><p>${esc(bf(body,'question'))}</p>
+    <h5>${esc(T("b_does"))}</h5><p>${esc(summary(p))}</p>
+    ${bf(body,'design') ? `<h5>${esc(T("b_design"))}</h5><p>${esc(bf(body,'design'))}</p>` : ""}
+    ${bf(body,'bio') ? `<h5>${esc(T("b_bio"))}</h5>
+        <ul class="kp">${bf(body,'bio').map(x => `<li>${md(x)}</li>`).join("")}</ul>` : ""}
+    ${bf(body,'py') ? `<h5>${esc(T("b_py"))}</h5>
+        <ul class="kp">${bf(body,'py').map(x => `<li>${md(x)}</li>`).join("")}</ul>` : ""}
+    ${bf(body,'pydrill') && bf(body,'pydrill').length ? `<h5>${esc(T("b_bench"))}</h5>
+        <p class="secnote">${esc(T("bench_note"))}</p>
+        ${benchHTML(p.id, bf(body,'pydrill'), "bench")}` : ""}
+    <h5>${esc(T("b_data"))}</h5><p>${esc(bf(body,'data'))}</p>
+    <h5>${esc(T("b_steps"))}</h5><ol>${bf(body,'steps').map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    <div class="codehead">
+      <h5>${runnable ? esc(T("b_code_full")) + esc(body.code_file) : esc(T("b_code_key"))}</h5>
+      <span class="r">${runnable ? esc(T("b_runnable")) : esc(T("b_snippet"))}
+        <button class="copy" data-copy>${esc(T("copy"))}</button></span>
+    </div>
+    <pre><code>${esc(bf(body,'code'))}</code></pre>
+    <h5>${esc(T("b_output"))}</h5><p>${esc(bf(body,'output'))}</p>
+    ${bf(body,'caution') ? `<h5>${esc(T("b_caution"))}</h5>
+        <div class="note">${esc(bf(body,'caution'))}</div>` : ""}
+    ${bf(body,'drill') && bf(body,'drill').length ? `<h5>${esc(T("b_drill"))}</h5>
+        <p class="secnote">${esc(T("drill_note"))}</p>
+        <ul class="qlist">${bf(body,'drill').map((d, idx) => {
+          const saved = readSaved(writeKey(p.id, idx + 1));
+          return `<li>
+          <div class="t">${md(d.q)}</div>
+          <textarea class="write" data-write="${idx + 1}" spellcheck="false"
+            placeholder="${esc(T("write_here"))}"
+            aria-label="${esc(T("b_drill"))} ${idx + 1}">${esc(saved || "")}</textarea>
+          <p class="saved" data-saved="${idx + 1}"></p>
+          <details class="ans"><summary>${esc(T("show_answer"))}</summary>
+            <p>${md(d.a)}</p></details></li>`;
+        }).join("")}</ul>` : ""}
+    ${bf(body,'codeq') && bf(body,'codeq').length ? `<h5>${esc(T("b_codeq"))}</h5>
+        <p class="secnote">${esc(T("codeq_note").replace("{nn}", p.module.slice(1)))}
+          ${body.exercise_file ? `<span class="exfile">${esc(body.exercise_file)}</span>` : ""}</p>
+        ${benchHTML(p.id, bf(body,'codeq'), "codeq", body.exercise_file)}` : ""}
+    ${bf(body,'extend') && bf(body,'extend').length ? `<h5>${esc(T("b_extend"))}</h5>
+        <ul>${bf(body,'extend').map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+    <div class="prog">
+      <label class="done-cb"><input type="checkbox" data-done ${marked ? "checked" : ""}>
+        ${esc(T("mark_done"))}</label>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span class="hrs">${done.size} / ${DATA.projects.length}</span>
+    </div>
+    <div class="dlgfoot">
+      <button class="back" data-close type="button">${esc(T("back_to_list"))}</button>
+    </div>
+`;
+}
+
+function openProject(id) {
+  const p = DATA.projects.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("dlgbody").innerHTML = detail(p);
+  dlg.showModal();
+  dlg.querySelector(".x").onclick = () => dlg.close();
+  dlg.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => dlg.close(); });
+  const cb = dlg.querySelector("[data-done]");
+  if (cb) cb.onchange = () => {
+    cb.checked ? done.add(id) : done.delete(id);
+    saveDone(); renderStats(); renderGrid();
+    const bar = dlg.querySelector(".bar i");
+    if (bar) bar.style.width = Math.round(done.size / DATA.projects.length * 100) + "%";
+    const count = dlg.querySelector(".prog .hrs");
+    if (count) count.textContent = `${done.size} / ${DATA.projects.length}`;
+  };
+  if (p.body && bf(p.body,'pydrill')) wireBench(p.id, bf(p.body,'pydrill'), "bench", dlg);
+  if (p.body && bf(p.body,'codeq')) wireBench(p.id, bf(p.body,'codeq'), "codeq", dlg);
+  if (p.body && bf(p.body,'drill')) wireWritten(p.id, dlg);
+  const copy = dlg.querySelector("[data-copy]");
+  if (copy) copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(p.bf(body,'code'));
+      copy.textContent = T("copied");
+      setTimeout(() => { copy.textContent = T("copy"); }, 1600);
+    } catch { copy.textContent = T("copy_manual"); }
+  };
+}
+
+// ---------- the notebook ----------
+// Everything a student writes lives under these three prefixes. Keeping them
+// listed in one place is what makes export, import and the counts agree with
+// each other.
+const WORK_PREFIXES = ["medpy.written.", "medpy.bench.", "medpy.codeq."];
+
+function collectWork() {
+  const work = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (WORK_PREFIXES.some(prefix => key.startsWith(prefix))) {
+        work[key] = localStorage.getItem(key);
+      }
+    }
+  } catch { /* storage blocked; there is nothing saved to collect */ }
+  return work;
+}
+
+function workStats() {
+  const work = collectWork();
+  const written = new Set(), code = new Set(), projects = new Set();
+  for (const [key, value] of Object.entries(work)) {
+    if (!value || !value.trim()) continue;
+    const parts = key.split(".");           // medpy . kind . M01-01 . n
+    const pid = parts[2];
+    projects.add(pid);
+    (parts[1] === "written" ? written : code).add(key);
+  }
+  return {written: written.size, code: code.size, projects: projects.size,
+          done: done.size};
+}
+
+function renderNotebook() {
+  const s = workStats();
+  document.getElementById("nbstats").innerHTML = [
+    ["nb_written", s.written], ["nb_code", s.code],
+    ["nb_projects", s.projects], ["nb_done", s.done],
+  ].map(([key, value]) => `<div class="tile">
+      <div class="l">${esc(T(key))}</div><div class="n">${value}</div>
+    </div>`).join("");
+}
+
+// Two ways out, because the page runs in two kinds of place. On ordinary
+// hosting (GitHub Pages, Cloudflare) a blob link downloads. Inside the Claude
+// artifact viewer it silently does nothing, and the host's own save call is the
+// only route; it is absent elsewhere, so the plain link stays as the fallback.
+async function hostSave(filename, text) {
+  try {
+    if (typeof claude === "undefined" || !claude.use) return false;
+    const downloads = await claude.use("downloads");
+    if (!downloads) return false;
+    await downloads.save({filename, data: text});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function linkSave(filename, text) {
+  const blob = new Blob([text], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function exportWork() {
+  const payload = {
+    format: "medpy-notebook/1",
+    exported: new Date().toISOString(),
+    catalogue_version: DATA.version,
+    completed: [...done],
+    work: collectWork(),
+  };
+  const text = JSON.stringify(payload, null, 2);
+  const stamp = new Date().toISOString().slice(0, 10);
+  const filename = `medpy-notebook-${stamp}.json`;
+  const msg = document.getElementById("nbmsg");
+  const count = Object.keys(payload.work).length;
+  if (!count) {
+    msg.className = "msg"; msg.textContent = T("nb_nothing");
+    return;
+  }
+  msg.className = "msg"; msg.textContent = T("nb_saving");
+  if (!await hostSave(filename, text)) linkSave(filename, text);
+  msg.className = "msg ok";
+  msg.textContent = T("nb_exported").replace("{n}", String(count));
+}
+
+async function importWork(file) {
+  const msg = document.getElementById("nbmsg");
+  try {
+    const text = await file.text();
+    const payload = JSON.parse(text);
+    if (payload.format !== "medpy-notebook/1" || typeof payload.work !== "object") {
+      throw new Error("not a notebook file");
+    }
+    let restored = 0, skipped = 0;
+    for (const [key, value] of Object.entries(payload.work)) {
+      // Only our own keys, and only strings: an imported file is data from
+      // outside and must not be able to write anywhere else in storage.
+      if (!WORK_PREFIXES.some(prefix => key.startsWith(prefix))
+          || typeof value !== "string") { skipped++; continue; }
+      if (store(key, value)) restored++;
+    }
+    if (Array.isArray(payload.completed)) {
+      payload.completed.filter(id => typeof id === "string"
+        && /^M[0-9]{2}-[0-9]{2}$/.test(id)).forEach(id => done.add(id));
+      saveDone();
+    }
+    renderStats(); renderGrid(); renderNotebook();
+    msg.className = "msg ok";
+    msg.textContent = T("nb_imported").replace("{n}", String(restored))
+      + (skipped ? " " + T("nb_skipped").replace("{n}", String(skipped)) : "")
+      + (payload.catalogue_version && payload.catalogue_version !== DATA.version
+         ? " " + T("nb_other_version").replace("{v}", payload.catalogue_version) : "");
+  } catch (err) {
+    msg.className = "msg err";
+    msg.textContent = T("nb_bad_file");
+  }
+}
+
+// ---------- wiring ----------
+// One section was removed from the markup over the life of this page, so the
+// numbers are written by the page rather than typed into it.
+function renumberSections() {
+  document.querySelectorAll("section h2 .n").forEach((el, i) => {
+    el.textContent = String(i + 1).padStart(2, "0");
+  });
+}
+
+function renderAll() {
+  applyStaticText(); renderLangbar(); renderStats(); renderModules();
+  renderFilters(); renderGrid(); renderChangelog();
+  renumberSections();
+  renderNotebook();
+  renderEditions();
+}
+
+// ---------- editions ----------
+// The catalogue is revised on 1 January and 1 July. Each edition keeps its
+// own path, so a lab taught on an older one can still reach exactly what it
+// was taught from. versions.json is optional: without it the page behaves
+// as it did before.
+let EDITIONS = null;
+
+async function loadEditions() {
+  for (const url of ["versions.json", "../versions.json"]) {
+    try {
+      const r = await fetch(url, {cache: "no-cache"});
+      if (!r.ok) continue;
+      const v = await r.json();
+      if (v && v.current && Array.isArray(v.editions)) {
+        EDITIONS = {current: v.current, editions: v.editions,
+                    base: url === "versions.json" ? "./" : "../"};
+        return;
+      }
+    } catch (e) { /* not published yet, or offline: no bar, no error */ }
+  }
+}
+
+function renderEditions() {
+  const host = document.getElementById("editionbar");
+  if (!host || !EDITIONS) return;
+  const mine = DATA.version, current = EDITIONS.current;
+  const isOld = mine !== current;
+  const others = EDITIONS.editions.filter(e => e.version !== mine).slice(0, 6);
+  const href = v => esc(EDITIONS.base + (v === current ? "" : v + "/"));
+  const links = others.map(e => `<a href="${href(e.version)}">${esc(e.version)}</a>`).join(" \u00b7 ");
+
+  host.innerHTML = `<div class="edbar${isOld ? " old" : ""}"><div class="in">` +
+    (isOld
+      ? `<span>${esc(T("ed_old_1"))} <b>${esc(mine)}</b>. ${esc(T("ed_old_2"))} <b>${esc(current)}</b> \u2014 <a href="${esc(EDITIONS.base)}">${esc(T("ed_go_current"))}</a>.</span>`
+      : `<span>${esc(T("ed_current"))} <b>${esc(mine)}</b> \u00b7 ${esc(T("ed_next"))} ${esc(DATA.next_update)}</span>`) +
+    (others.length ? `<span class="vers">${esc(T("ed_others"))} ${links}</span>` : "") +
+    `</div></div>`;
+}
+
+function setLang(l) {
+  if (!LANGS.includes(l) || l === LANG) return;
+  LANG = l; store("medpy.lang", l);
+  renderAll();
+  if (dlg.open) {
+    const id = dlg.querySelector(".pid")?.textContent;
+    if (id) openProject(id.trim());
+  }
+}
+
+document.getElementById("langbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-l]"); if (b) setLang(b.dataset.l);
+});
+document.getElementById("mods").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  state.mod = state.mod === b.dataset.m ? "" : b.dataset.m;
+  document.getElementById("fmod").value = state.mod;
+  renderModules(); renderGrid();
+  document.getElementById("projects").scrollIntoView({block: "start"});
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (b) openProject(b.dataset.p);
+});
+document.getElementById("seg").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  state.show = b.dataset.s;
+  [...e.currentTarget.children].forEach(c =>
+    c.setAttribute("aria-pressed", c === b));
+  renderGrid();
+});
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value; renderGrid();
+});
+document.getElementById("fmod").addEventListener("change", e => {
+  state.mod = e.target.value; renderModules(); renderGrid();
+});
+document.getElementById("fskill").addEventListener("change", e => {
+  state.skill = e.target.value; renderGrid();
+});
+document.getElementById("flevel").addEventListener("change", e => {
+  state.level = e.target.value; renderGrid();
+});
+document.getElementById("nbexport").addEventListener("click", exportWork);
+document.getElementById("nbfile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) importWork(file);
+  e.target.value = "";          // so choosing the same file twice still fires
+});
+// Clears this browser's own record: answers, code and ticks. Nothing of it
+// ever left the machine, so there is nothing else to clear.
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm(T("clear_confirm"))) return;
+  try {
+    const doomed = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith("medpy.") && key !== "medpy.lang") doomed.push(key);
+    }
+    doomed.forEach(key => localStorage.removeItem(key));
+  } catch { /* nothing stored to clear */ }
+  done = new Set();
+  renderStats(); renderModules(); renderGrid(); renderNotebook();
+  const msg = document.getElementById("nbmsg");
+  msg.className = "msg"; msg.textContent = T("cleared");
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+async function boot(attempt = 1) {
+  const response = await fetch("data.json", {cache: "no-cache"});
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const d = await response.json();
+  if (!d || !Array.isArray(d.projects) || !d.ui) {
+    throw new Error("data.json is not the shape this page expects");
+  }
+  DATA = d;
+  load();
+  await loadEditions().catch(() => {});
+  renderAll();
+}
+
+// One retry, because the common failure is a transient network blip on a first
+// load over a hotel or hospital connection; a second failure is a real problem
+// and is reported rather than retried forever.
+boot().catch(() => new Promise(r => setTimeout(r, 1200)).then(() => boot()))
+  .catch(err => {
+  const text = LANG === "zh" ? "课程数据加载失败，请刷新页面。"
+    : LANG === "fr" ? "Le catalogue n'a pas pu se charger. Rechargez la page."
+    : "The catalogue failed to load. Please refresh the page.";
+  const box = document.createElement("p");
+  box.className = "msg err";
+  box.style.padding = "20px 0";
+  box.textContent = `${text} (${err && err.message ? err.message : "unknown"})`;
+  document.querySelector(".wrap").prepend(box);
+});
+})();
+</script>
+</body></html>

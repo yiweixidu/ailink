@@ -1,0 +1,21 @@
+{
+  "commitment": {
+    "kind": "analysis-plan-commitment",
+    "engagement": "C-2026-014",
+    "client": "Demo Lab",
+    "line": "C+",
+    "committed_at": "2026-12-22T14:19:10+00:00",
+    "plan_sha256": "913753afac552ee572a06bcbf8fe856fef5e86af4290d1f8bb5e5cf3d28447f6",
+    "plan_name": "plan.md",
+    "inputs": [
+      {
+        "name": "raw.csv",
+        "sha256": "cafd2f9e46576b548b1d31299419375531f18fe6913f651e5b9aa771e1c384c5",
+        "bytes": 28
+      }
+    ],
+    "blinded": true
+  },
+  "signature": "4jR4PFOgUJhE5eKvDxTo7B5CqQsltU+syuF3v22SEdJig8/U5oimUICJatiNPfBpWisqRrstQYN3k79y2VLxDw==",
+  "algorithm": "Ed25519"
+}
