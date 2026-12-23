@@ -99,11 +99,14 @@ server.py
 serve.py
 dev_server.py
 
-# tools/ holds the signing and checking scripts. They are not served
-# and they are not secret, so they may be committed if you want them
-# version-controlled — but then every file above under tools/ must
-# stay excluded. If you prefer to keep the repository to the website
-# alone, uncomment the next line.
+# tools/ holds the signing and checking scripts. They ARE served, like
+# every other committed file: anything in here is downloadable at
+# ailink.ca/tools/<name> whether or not a page links to it. The scripts
+# are not secret, so they may be committed if you want them version-
+# controlled — but that is a decision about publishing them, not just
+# about tracking them, and every file above under tools/ must stay
+# excluded. If you prefer to keep the repository to the website alone,
+# uncomment the next line.
 # tools/
 
 # --- 7. Retired files --------------------------------------------------

@@ -40,7 +40,7 @@ for (const page of pages) {
   for (const m of scripts.matchAll(/\bt\(['"]([^'"]+)['"]\)/g)) used.add(m[1]);
   for (const k of used) if (!(k in T.en)) fail(`markup uses "${k}", not in translations`);
   // Keys kept on purpose for markup that is not live yet. nav_audit is
-  // translated everywhere so that linking audit.html later is a one-line
+  // translated everywhere so that linking the audit page later is a one-line
   // change in each nav, not a translation round.
   const HELD = new Set(['nav_audit']);
   for (const k of en) {

@@ -1,4 +1,4 @@
-/* Drives certificate.html in jsdom: a real signature check, a tampered one,
+/* Drives certificate/index.html in jsdom: a real signature check, a tampered one,
    and junk input. If this passes, the page verifies for real. */
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { readFileSync } from 'node:fs';
