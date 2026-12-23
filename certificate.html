@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a certificate &middot; AILINK</title>
+<meta name="description" content="Check an AILINK certificate. Verification runs in your browser against our public key; there is no database and no record of the check.">
+<link rel="icon" type="image/png" href="./red-png-square.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/ailink.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><a href="./index.html">AILINK<span>.</span></a></div>
+  <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <div class="nav-links" id="navLinks">
+    <a href="./index.html" data-i18n="nav_home">Home</a>
+    <a href="./python/" data-i18n="nav_python">Python</a>
+    <a href="./training.html" data-i18n="nav_training">Training</a>
+    <a href="./review.html" data-i18n="nav_review">Review</a>
+    <a href="./certificate.html" class="current" data-i18n="nav_certificate">Certificates</a>
+    <a href="./index.html#contact" data-i18n="nav_contact">Contact</a>
+  </div>
+</nav>
+
+<section class="page-head hero">
+  <div class="container">
+    <div class="eyebrow" data-i18n="eyebrow">Verification</div>
+    <h1 data-i18n="head_title">Check a certificate</h1>
+    <p data-i18n="head_sub">Paste the certificate file the holder gave you, or drop it below. Your browser checks its signature against AILINK's public key. Nothing is uploaded, no record of the check is kept, and there is no directory of students to search &mdash; which is the point: we cannot leak a list we never built.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="verify-box">
+      <div class="form-group">
+        <label class="small" for="badgeInput" data-i18n="paste_label">Certificate file contents (JSON)</label>
+        <textarea id="badgeInput" rows="10" placeholder='{ "badge": { ... }, "signature": "..." }' data-i18n-placeholder="paste_ph"></textarea>
+      </div>
+      <div class="hero-btns">
+        <button type="button" id="verifyBtn" class="btn btn-primary" data-i18n="verify_btn">Verify</button>
+        <button type="button" id="fileBtn" class="btn btn-outline" data-i18n="file_btn">Choose a file</button>
+        <button type="button" id="sampleBtn" class="btn btn-outline" data-i18n="sample_btn">Load the sample</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+      <div id="verdict" class="verdict"></div>
+    </div>
+
+    <div class="notice">
+      <h4 data-i18n="what_t">What a pass does and does not mean</h4>
+      <p data-i18n="what_b">A pass means the file was signed by AILINK and has not been altered since &mdash; not one character of the name, course or date. It does not prove the person handing it to you is the holder named on it, any more than a signed letter does. For that, look at the repository the certificate points to: the work itself is the credential, and it is far harder to borrow than a document.</p>
+    </div>
+
+    <div class="notice warn">
+      <h4 data-i18n="self_t">Who issues this</h4>
+      <p data-i18n="self_b">AILINK issues these certificates itself. They are not a diploma, not a licence, and carry no recognition from any ministry or professional order. They say that someone sat the course and did the work, signed by the person who marked it. Treat them as exactly that much.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <div>&copy; 2026 ailink.ca (non-profit)</div>
+      <div class="small" data-i18n="footer_license">Code MIT &middot; Content CC BY 4.0</div>
+      <div class="footer-nav small">
+        <a href="./index.html" data-i18n="nav_home">Home</a>
+        <a href="./python/" data-i18n="nav_python">Python</a>
+        <a href="./training.html" data-i18n="nav_training">Training</a>
+        <a href="./review.html" data-i18n="nav_review">Review</a>
+        <a href="./precommit.html" data-i18n="nav_precommit">Pre-registrations</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="social-icons">
+        <a href="https://github.com/yiweixidu/ailink" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/company/ailink" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div>
+        <button id="langEnBtn" class="lang-toggle">EN</button>
+        <span class="lang-separator">|</span>
+        <button id="langFrBtn" class="lang-toggle">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/i18n-certificate.js"></script>
+<script src="./assets/ailink.js"></script>
+<script src="./assets/verify.js"></script>
+</body>
+</html>
