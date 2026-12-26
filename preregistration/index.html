@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- The two verifier pages promise that nothing you paste leaves the
+     browser. This is that promise made enforceable: connect-src 'self'
+     means the browser itself blocks any attempt to send it anywhere,
+     including an attempt added by mistake later. Narrow it, never widen
+     it; if a future change needs a new origin here, that is the moment
+     to ask whether the promise still holds. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a pre-registration &middot; AILINK</title>
+<link rel="canonical" href="https://ailink.ca/preregistration/">
+<meta property="og:url" content="https://ailink.ca/preregistration/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AILINK">
+<meta name="description" content="Check an AILINK analysis-plan commitment. Verification runs in your browser against our public key; nothing is uploaded and no record is kept.">
+<link rel="icon" type="image/png" href="../red-png-square.png">
+<link rel="stylesheet" href="../assets/fontawesome.css">
+<link rel="stylesheet" href="../assets/inter.css">
+<link rel="stylesheet" href="../assets/ailink.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><a href="../">AILINK<span>.</span></a></div>
+  <button class="menu-icon" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../" data-i18n="nav_home">Home</a>
+    <a href="../python/" data-i18n="nav_python">Python</a>
+    <a href="../training/" data-i18n="nav_training">Training</a>
+    <a href="../review/" data-i18n="nav_review">Review</a>
+    <a href="../certificate/" data-i18n="nav_certificate">Certificates</a>
+    <a href="../contact/" data-i18n="nav_contact">Contact</a>
+  </div>
+</nav>
+
+<section class="page-head hero">
+  <div class="container">
+    <div class="eyebrow" data-i18n="eyebrow">Verification</div>
+    <h1 data-i18n="head_title">Check a pre-registration</h1>
+    <p data-i18n="head_sub">Before an AILINK review opens a dataset, the analysis plan is hashed and signed with a timestamp. Paste that commitment file here and your browser checks its signature against our public key. Nothing is uploaded and no record of the check is kept.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="verify-box">
+      <div class="form-group">
+        <label class="small" for="badgeInput" data-i18n="paste_label">Commitment file contents (JSON)</label>
+        <textarea id="badgeInput" rows="10" placeholder='{ "v": 3, "kind": "pre-registration", "payload": { ... }, "signature": "..." }' data-i18n-placeholder="paste_ph"></textarea>
+      </div>
+      <div class="hero-btns">
+        <button type="button" id="verifyBtn" class="btn btn-primary" data-i18n="verify_btn">Verify</button>
+        <button type="button" id="fileBtn" class="btn btn-outline" data-i18n="file_btn">Choose a file</button>
+        <button type="button" id="sampleBtn" class="btn btn-outline" data-i18n="sample_btn">Load the sample</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+      <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="notice">
+      <h4 data-i18n="plan_t">Checking the plan itself</h4>
+      <p data-i18n="plan_b">The commitment carries the plan&rsquo;s SHA-256, not the plan. If you hold the plan document, hash it yourself &mdash; <code>shasum -a 256 plan.md</code>, or drop it below &mdash; and compare. If the two match, that is the plan that was fixed before the data was opened. The same applies to each raw input file listed in the commitment.</p>
+      <div class="hero-btns">
+        <button type="button" id="hashBtn" class="btn btn-outline" data-i18n="hash_btn">Hash a file to compare</button>
+      </div>
+      <input type="file" id="hashInput" style="display:none">
+      <p class="small" id="hashOut"></p>
+    </div>
+
+    <div class="notice warn">
+      <h4 data-i18n="what_t">What this proves, and what it does not</h4>
+      <p data-i18n="what_b">A pass means this plan existed in exactly this form at the signing time shown, and has not been altered since. It does not mean the plan was a good one, that the research question was well posed, or that anything in the client&rsquo;s data is sound. It rules out one specific thing: that the analysis was chosen after the answer was known.</p>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <div>&copy; 2026 ailink.ca (non-profit)</div>
+      <div class="small" data-i18n="footer_license">Code MIT &middot; Content CC BY 4.0</div>
+      <div class="footer-nav small">
+        <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../python/" data-i18n="nav_python">Python</a>
+        <a href="../training/" data-i18n="nav_training">Training</a>
+        <a href="../review/" data-i18n="nav_review">Review</a>
+        <a href="../preregistration/" data-i18n="nav_precommit">Pre-registrations</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="social-icons">
+        <a href="https://github.com/yiweixidu/ailink" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/company/ailink" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div>
+        <button id="langEnBtn" type="button" class="lang-toggle" aria-pressed="false" lang="en">EN</button>
+        <span class="lang-separator">|</span>
+        <button id="langFrBtn" type="button" class="lang-toggle" aria-pressed="false" lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/i18n-precommit.js"></script>
+<script src="../assets/ailink.js"></script>
+<script src="../assets/ailink-keys.js"></script>
+<script src="../assets/ailink-verify.js"></script>
+<script src="../assets/verify-precommit.js"></script>
+</body>
+</html>

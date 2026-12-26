@@ -1,0 +1,3 @@
+Pre-specified analysis plan
+
+Primary endpoint: ...

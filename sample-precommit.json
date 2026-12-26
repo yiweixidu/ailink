@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "kind": "pre-registration",
+  "kid": "demo",
+  "payload": {
+    "kind": "analysis-plan-commitment",
+    "engagement": "C-2026-014",
+    "client": "Demo Lab",
+    "line": "C+",
+    "committed_at": "2026-12-26T17:39:32+00:00",
+    "plan_sha256": "1fc6ab8e4b100e0688158e638b1fadbc0f8ae385bb32704572e5deb113a1317f",
+    "plan_name": "plan.md",
+    "inputs": [
+      {
+        "name": "raw.csv",
+        "sha256": "c15097c46e6dbfe67d8106c18b850ff4312898c146771669ae50324f910ed93c",
+        "bytes": 13
+      }
+    ],
+    "blinded": true
+  },
+  "signature": "DKULJ9ng7g0fUK9cYDfBJAm8iP9VGB1NBK2An1cpJ9FqFNN0wEetv5EsN6gMDBq3/uuZSgdH2+wNHn0K057WDg==",
+  "algorithm": "Ed25519"
+}

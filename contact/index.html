@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- The two verifier pages promise that nothing you paste leaves the
+     browser. This is that promise made enforceable: connect-src 'self'
+     means the browser itself blocks any attempt to send it anywhere,
+     including an attempt added by mistake later. Narrow it, never widen
+     it; if a future change needs a new origin here, that is the moment
+     to ask whether the promise still holds. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://sgp.cloud.appwrite.io; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &middot; AILINK</title>
+<link rel="canonical" href="https://ailink.ca/contact/">
+<meta property="og:url" content="https://ailink.ca/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AILINK">
+<meta name="description" content="Tell AILINK about your lab and what you are trying to verify. A Quebec non-profit building AI4Science infrastructure for molecular biology labs.">
+<link rel="icon" type="image/png" href="../red-png-square.png">
+<link rel="stylesheet" href="../assets/fontawesome.css">
+<link rel="stylesheet" href="../assets/inter.css">
+<link rel="stylesheet" href="../assets/ailink.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><a href="../">AILINK<span>.</span></a></div>
+  <button class="menu-icon" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../" data-i18n="nav_home">Home</a>
+    <a href="../python/" data-i18n="nav_python">Python</a>
+    <a href="../training/" data-i18n="nav_training">Training</a>
+    <a href="../review/" data-i18n="nav_review">Review</a>
+    <a href="../kollata/" data-i18n="nav_projects">Kollata</a>
+    <a href="../contact/" class="current" data-i18n="nav_contact">Contact</a>
+  </div>
+</nav>
+
+<section id="contact">
+  <div class="container">
+    <h2><i class="fas fa-envelope"></i> <span data-i18n="contact_title">Start a conversation</span></h2>
+    <div class="contact-form">
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name" data-i18n="contact_name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="contact_email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required>
+        </div>
+        <div class="form-group">
+          <label for="institution" data-i18n="contact_inst">Institution / Lab</label>
+          <input type="text" id="institution" name="institution" autocomplete="organization" maxlength="200">
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="contact_msg">Tell us about your project</label>
+          <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary" data-i18n="contact_send" id="submitBtn">Send message</button>
+      </form>
+      <p class="small text-center mt-2" data-i18n="contact_privacy">We'll respond within 2 days. No spam.</p>
+      <p class="small text-center" data-i18n="contact_direct">Or write directly to <a href='mailto:liwei.rong@ailink.ca'>liwei.rong@ailink.ca</a>.</p>
+      <div id="formStatus" class="verdict" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <div>&copy; 2026 ailink.ca (non-profit)</div>
+      <div class="small" data-i18n="footer_license">Code MIT &middot; Content CC BY 4.0</div>
+      <div class="footer-nav small">
+        <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../python/" data-i18n="nav_python">Python</a>
+        <a href="../review/" data-i18n="nav_review">Review</a>
+        <a href="../certificate/" data-i18n="nav_certificate">Certificates</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="social-icons">
+        <a href="https://github.com/yiweixidu/ailink" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/company/ailink" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div>
+        <button id="langEnBtn" type="button" class="lang-toggle" aria-pressed="false" lang="en">EN</button>
+        <span class="lang-separator">|</span>
+        <button id="langFrBtn" type="button" class="lang-toggle" aria-pressed="false" lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/i18n-contact.js"></script>
+<script src="../assets/ailink.js"></script>
+<script src="../assets/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+name: check and build
+
+# Every rule that matters runs here. A rule that lives only in the README is
+# a rule that gets skipped on the day it matters.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: bilingual keys, fallbacks and links, across every page
+        run: npm run check
+
+      - name: the verifiers, including that the demo key cannot pass
+        run: node tools/test_verify.mjs
+
+      - name: the contact form, including that it cannot lose a message
+        run: node tools/test_contact.mjs
+
+      - name: the catalogue survives a browser that refuses storage
+        run: node tools/test_catalogue.mjs
+
+      - name: the signing tool, and identical signing bytes in both languages
+        run: python3 tools/test_sign.py
+
+      - name: release gate — refuses a live demo key or any secret in dist/
+        run: python3 tools/build.py --check
+
+      - name: build dist/
+        run: python3 tools/build.py
+
+      - name: the BUILT site, which is what people actually get
+        run: cd dist && node ../tools/check_site.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  # dist/ is what gets published. Nothing else in the repository is reachable
+  # from the web, which is the point of building it in the first place.
+  deploy:
+    needs: site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

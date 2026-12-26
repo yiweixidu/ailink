@@ -1,0 +1,18 @@
+# Line endings are CONTENT here, not formatting.
+#
+# tools/fixtures/plan.md is hashed byte for byte by the pre-registration
+# sample: sample-precommit.json records its sha256 inside a signature. If Git
+# rewrites its line endings on checkout — which it does by default on Windows
+# — the hash changes and the verifier test fails. The failure only appears on
+# Windows, never in CI on Linux, which is the worst kind of failure to chase.
+#
+# Everything else is normalised to LF so the repository is byte-identical on
+# every machine.
+* text=auto eol=lf
+
+# never touched, whatever the platform
+tools/fixtures/** -text
+*.woff2 binary
+*.jpg   binary
+*.png   binary
+*.ico   binary
