@@ -1,0 +1,16 @@
+{
+  "v": 4,
+  "kind": "certificate",
+  "kid": "demo",
+  "payload": {
+    "id": "AILINK-DEMO-0001",
+    "issuer": "AILINK / LIENAI",
+    "issuer_url": "https://ailink.ca",
+    "holder": "Demo Student",
+    "course": "Python for Life Science Research — Module M01",
+    "hours": 24,
+    "repository": "https://github.com/example/m01-work"
+  },
+  "signature": "XitA2/DtFvIfQIDKbZUDHrdtNO/cGLIL0j8w1s9ktweGQJuucdZeFzuB6uzAPgO1srTJP11XUF3dVZRg1QwXAg==",
+  "algorithm": "Ed25519"
+}

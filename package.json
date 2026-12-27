@@ -3,7 +3,8 @@
   "private": true,
   "description": "ailink.ca \u2014 built to dist/ by tools/build.py",
   "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"  },
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "check": "node tools/check_site.mjs",
     "test": "node tools/test_verify.mjs && node tools/test_contact.mjs && node tools/test_catalogue.mjs && python3 tools/test_sign.py",

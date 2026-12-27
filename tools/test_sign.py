@@ -178,7 +178,7 @@ def round_trip():
                   doc["payload"]["plan_sha256"] == raw,
                   "CRLF files would otherwise hash differently than the browser sees them")
             check("the document names its key", doc.get("kid") == "demo")
-            check("the document names its format version", doc.get("v") == 3)
+            check("the document names its format version", doc.get("v") == 4)
             check("the document names its kind", doc.get("kind") == "pre-registration")
             check("the signature covers the envelope, not just the payload",
                   set(doc) == {"v", "kind", "kid", "payload", "signature", "algorithm"})

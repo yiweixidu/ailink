@@ -56,7 +56,7 @@ KEYS = ROOT / "keys"
 ARCHIVE = pathlib.Path(os.environ.get("AILINK_ARCHIVE", ROOT / "issued"))
 REGISTER = ARCHIVE / "register.jsonl"
 
-FORMAT = 3
+FORMAT = 4
 KID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,31}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -186,8 +186,12 @@ def keygen(kid: str) -> None:
           f'      not_before: "{datetime.date.today().isoformat()}",\n'
           '      not_after: null\n'
           '    }\n')
-    print('Then set the demo key\'s status to "revoked" or remove it, or the '
-          'site will go on refusing to call anything valid.')
+    print('Leave the demo key listed, with status "demo". The two coexist: a '
+          'document names its key by kid, so this one verifies as valid while '
+          'the demo samples on the site go on saying "demonstration only", '
+          'which is what they are. Revoking or deleting it would make the '
+          'verifier pages show "revoked" to every visitor who presses '
+          '"Load the sample".')
 
 
 def finish(kind: str, payload: dict, kid: str, out: str | None,
@@ -260,6 +264,12 @@ def cmd_certificate(a) -> None:
         "course": a.course.strip(),
         "completed": a.date,
         "hours": a.hours,
+        # When this document was SIGNED, as distinct from when the training
+        # was completed. The key's lifetime bounds signing, not the history a
+        # document attests: a key made today may certify a course finished
+        # years ago. Self-asserted from this machine's clock, like
+        # committed_at, and no more trustworthy than that.
+        "issued_at": datetime.date.today().isoformat(),
     }
     if a.employer:
         # The CPMT requires an attestation to name the employer when the

@@ -1,5 +1,5 @@
 {
-  "v": 3,
+  "v": 4,
   "kind": "certificate",
   "kid": "demo",
   "payload": {
@@ -10,8 +10,9 @@
     "course": "Python for Life Science Research — Module M01",
     "completed": "2026-07-15",
     "hours": 24,
-    "repository": "https://github.com/example/m01-work"
+    "repository": "https://github.com/example/m01-work",
+    "issued_at": "2026-12-27"
   },
-  "signature": "JoPKD+u2cwkZaQjfU+xG4bsSYJWTdqf5+1JA05HsUz/TfeeP7IQwRE2DTy5qwi3BIEqOkibQGJXnptaHRm/KAg==",
+  "signature": "UaF8XvMaKlY4bPRtWmDvD/LEnt1z2ueUGuMUpfJ1+f0kd1E6jHmxjyNHcvJuRNddBKoUE9W/R6o9mxwRvqymAA==",
   "algorithm": "Ed25519"
 }

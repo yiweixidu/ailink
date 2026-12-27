@@ -12,6 +12,7 @@
       [t('f_course'), badge.course],
       [t('f_employer'), badge.employer],
       [t('f_completed'), badge.completed],
+      [t('f_issued'), badge.issued_at],
       [t('f_hours'), badge.hours],
       [t('f_id'), badge.id]
     ];

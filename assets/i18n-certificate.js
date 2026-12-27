@@ -8,7 +8,7 @@ window.TRANSLATIONS = {
     head_sub: "Paste the certificate file the holder gave you, or drop it below. Your browser checks its signature against AILINK's public key. Nothing is uploaded and AILINK keeps no record of the check. There is no online directory to search: a certificate is verified from the file itself, not by looking anyone up.",
 
     paste_label: "Certificate file contents (JSON)",
-    paste_ph: '{ "v": 3, "kind": "certificate", "payload": { ... }, "signature": "..." }',
+    paste_ph: '{ "v": 4, "kind": "certificate", "payload": { ... }, "signature": "..." }',
     verify_btn: "Verify", file_btn: "Choose a file", sample_btn: "Load the sample",
 
     v_ok: "Genuine &mdash; signed by AILINK and unaltered.",
@@ -44,7 +44,7 @@ window.TRANSLATIONS = {
     v_nosample: "Could not load the sample file.",
 
     f_holder: "Holder", f_course: "Course", f_employer: "Employer", f_completed: "Completed",
-    f_hours: "Hours", f_id: "Certificate", f_repo: "Work",
+    f_hours: "Hours", f_id: "Certificate", f_repo: "Work", f_issued: "Issued",
 
     what_t: "What a pass does and does not mean",
     what_b: "A pass means the file was signed by AILINK and has not been altered since &mdash; not one character of the name, course or date. It does not prove the person handing it to you is the holder named on it, any more than a signed letter does. For that, look at the repository the certificate points to: the work itself is the credential, and it is far harder to borrow than a document.",
@@ -62,7 +62,7 @@ window.TRANSLATIONS = {
     head_sub: "Collez le fichier de certificat que le titulaire vous a remis, ou d&eacute;posez-le ci-dessous. Votre navigateur en v&eacute;rifie la signature avec la cl&eacute; publique d'AILINK. Rien n'est t&eacute;l&eacute;vers&eacute; et AILINK ne conserve aucune trace de la v&eacute;rification. Il n'existe aucun annuaire en ligne &agrave; consulter : un certificat se v&eacute;rifie &agrave; partir du fichier lui-m&ecirc;me, sans rechercher personne.",
 
     paste_label: "Contenu du fichier de certificat (JSON)",
-    paste_ph: '{ "v": 3, "kind": "certificate", "payload": { ... }, "signature": "..." }',
+    paste_ph: '{ "v": 4, "kind": "certificate", "payload": { ... }, "signature": "..." }',
     verify_btn: "V&eacute;rifier", file_btn: "Choisir un fichier", sample_btn: "Charger l'exemple",
 
     v_ok: "Authentique &mdash; sign&eacute; par AILINK et non modifi&eacute;.",
@@ -98,7 +98,7 @@ window.TRANSLATIONS = {
     v_nosample: "Impossible de charger le fichier d'exemple.",
 
     f_holder: "Titulaire", f_course: "Cours", f_employer: "Employeur", f_completed: "Termin&eacute; le",
-    f_hours: "Heures", f_id: "Certificat", f_repo: "Travaux",
+    f_hours: "Heures", f_id: "Certificat", f_repo: "Travaux", f_issued: "&Eacute;mis le",
 
     what_t: "Ce qu'une v&eacute;rification r&eacute;ussie signifie &mdash; et ne signifie pas",
     what_b: "Une v&eacute;rification r&eacute;ussie signifie que le fichier a &eacute;t&eacute; sign&eacute; par AILINK et n'a pas &eacute;t&eacute; modifi&eacute; depuis &mdash; pas un seul caract&egrave;re du nom, du cours ou de la date. Elle ne prouve pas que la personne qui vous le remet est bien le titulaire nomm&eacute;, pas plus qu'une lettre sign&eacute;e ne le ferait. Pour cela, regardez le d&eacute;p&ocirc;t de code vers lequel pointe le certificat : le travail lui-m&ecirc;me est le titre, et il est bien plus difficile &agrave; emprunter qu'un document.",

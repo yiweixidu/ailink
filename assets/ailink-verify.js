@@ -69,15 +69,20 @@
     return keys.length === 1 ? keys[0] : null;
   }
 
-  var SUPPORTED_VERSION = 3;
+  var SUPPORTED_VERSION = 4;
   /* A status this file does not know must never reach a pass. Spelling
      "active" wrong used to fall through to ok, which is the one direction a
      verifier may never fail in. */
   var STATUS = { demo: 'demo', active: 'ok', retired: 'retired', revoked: 'revoked' };
 
   function withinWindow(entry, when) {
+    /* An unbounded key covers everything; there is nothing to compare. */
+    if (!entry.not_before && !entry.not_after) return true;
     var t = Date.parse(when || '');
-    if (isNaN(t)) t = Date.now();
+    /* Bounded key, but the document carries no signing date: fail closed.
+       This used to fall back to Date.now(), which checked the key against
+       the moment somebody happened to open the page. */
+    if (isNaN(t)) return false;
     if (entry.not_before && t < Date.parse(entry.not_before)) return false;
     if (entry.not_after && t > Date.parse(entry.not_after)) return false;
     return true;
@@ -123,8 +128,11 @@
     if (!ok) return { state: 'bad' };
 
     /* A key has a life: a document signed outside it is not covered, even
-       though the mathematics checks out. */
-    if (!withinWindow(entry, doc.payload.completed || doc.payload.committed_at))
+       though the mathematics checks out. Compare against when the document
+       was SIGNED (issued_at for a certificate, committed_at for a
+       pre-registration) and never against what it attests: `completed` is
+       the date a course finished, which may long predate the key. */
+    if (!withinWindow(entry, doc.payload.issued_at || doc.payload.committed_at))
       return { state: 'outside_window', key: entry };
 
     return { state: verdict, key: entry };

@@ -138,6 +138,24 @@ r = await run(w, cert);
 check('a document dated outside the key lifetime is refused',
       r.cls.includes('bad') && /lifetime|window/i.test(r.text), r.text.slice(0, 60));
 
+/* The window bounds when a key SIGNED, not what the document attests. A key
+   made in December may certify a course finished in July; checking the key
+   against `completed` refused exactly that, which is the ordinary case. */
+w = await page({ ...CERT, keyStatus: 'active', window: { not_before: '2026-12-01' } });
+r = await run(w, cert);
+check('TRAINING COMPLETED BEFORE THE KEY EXISTED STILL VERIFIES',
+      r.cls.includes('ok'), r.cls + ' :: ' + r.text.slice(0, 70));
+
+/* A bounded key, and a document carrying no signing date at all: there is
+   nothing to check it against, so it must not pass. This used to fall back to
+   whatever moment the page happened to be opened. */
+const noIssued = JSON.parse(readFileSync('tools/fixtures/cert-no-dates.json', 'utf8'));
+w = await page({ ...CERT, keyStatus: 'active', window: { not_before: '2026-12-01' } });
+r = await run(w, noIssued);
+check('A SIGNED DOCUMENT WITH NO SIGNING DATE CANNOT PASS A BOUNDED KEY',
+      r.cls.includes('bad') && /lifetime|window/i.test(r.text),
+      r.cls + ' :: ' + r.text.slice(0, 60));
+
 w = await page({ ...CERT, keyStatus: 'active' });
 const danger = JSON.parse(JSON.stringify(cert));
 danger.payload.repository = 'javascript:alert(1)';

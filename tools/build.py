@@ -174,9 +174,10 @@ def problems_in_keys() -> list[str]:
                    "demonstration only. That is the right state for a showcase "
                    "site; run tools/sign.py --keygen before issuing anything real.")
     if demo and demo[0].get("status") == "demo":
-        out.append("the demonstration key is still listed. The verifier refuses "
-                   "to call anything it signed valid, which is correct for a "
-                   "showcase; remove it once a real key is in use.")
+        out.append("the demonstration key is listed. The verifier refuses to "
+                   "call anything it signed valid, which is correct: the demo "
+                   "samples this site publishes need it listed to say so. "
+                   "Leave it, and add a real key beside it.")
     return out
 
 

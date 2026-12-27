@@ -9,8 +9,11 @@
  *   1.  python tools/sign.py --keygen --kid 2027a
  *       It prints a public key and writes the private half to
  *       tools/keys/2027a.json. Keep that off the web server and out of git.
- *   2.  Add it below with status "active", and set the demo key's status to
- *       "revoked" (or delete it).
+ *   2.  Add it below with status "active". LEAVE THE DEMO KEY AS IT IS: a
+ *       document names its key by kid, so both are matched independently.
+ *       The site publishes demo-signed samples, and the verifier pages load
+ *       them from a button; revoking or deleting this key would show every
+ *       visitor "revoked" instead of "demonstration only".
  *   3.  Re-run `python tools/build.py` and publish dist/.
  *
  * While a document's key has status "demo", the verifier refuses to call it
@@ -18,9 +21,6 @@
  * ships with this site, so anyone can forge one. That refusal is deliberate.
  */
 window.AILINK_KEYS = {
-  /* bump only if the signed byte format itself changes */
-  format: 2,
-
   keys: [
     {
       kid: "demo",

@@ -8,7 +8,7 @@ window.TRANSLATIONS = {
     head_sub: "Before an AILINK review opens a dataset, the analysis plan is hashed and signed with a timestamp. Paste that commitment file here and your browser checks its signature against our public key. Nothing is uploaded and no record of the check is kept.",
 
     paste_label: "Commitment file contents (JSON)",
-    paste_ph: '{ "v": 3, "kind": "pre-registration", "payload": { ... }, "signature": "..." }',
+    paste_ph: '{ "v": 4, "kind": "pre-registration", "payload": { ... }, "signature": "..." }',
     verify_btn: "Verify", file_btn: "Choose a file", sample_btn: "Load the sample",
 
     v_ok: "Valid &mdash; signed by AILINK and unaltered.",
@@ -74,7 +74,7 @@ window.TRANSLATIONS = {
     head_sub: "Avant qu'une r\u00e9vision AILINK n'ouvre un jeu de donn\u00e9es, le plan d'analyse est hach\u00e9 et sign\u00e9 avec horodatage. Collez ici ce fichier d'engagement : votre navigateur en v\u00e9rifie la signature avec notre cl\u00e9 publique. Rien n'est t\u00e9l\u00e9vers\u00e9 et aucune trace de la v\u00e9rification n'est conserv\u00e9e.",
 
     paste_label: "Contenu du fichier d'engagement (JSON)",
-    paste_ph: '{ "v": 3, "kind": "pre-registration", "payload": { ... }, "signature": "..." }',
+    paste_ph: '{ "v": 4, "kind": "pre-registration", "payload": { ... }, "signature": "..." }',
     verify_btn: "V\u00e9rifier", file_btn: "Choisir un fichier", sample_btn: "Charger l'exemple",
 
     v_ok: "Valide &mdash; sign\u00e9 par AILINK et non modifi\u00e9.",

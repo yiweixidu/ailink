@@ -1,5 +1,5 @@
 {
-  "v": 3,
+  "v": 4,
   "kind": "pre-registration",
   "kid": "demo",
   "payload": {
@@ -19,6 +19,6 @@
     ],
     "blinded": true
   },
-  "signature": "DKULJ9ng7g0fUK9cYDfBJAm8iP9VGB1NBK2An1cpJ9FqFNN0wEetv5EsN6gMDBq3/uuZSgdH2+wNHn0K057WDg==",
+  "signature": "E0X1i1OHiuVGWL8COGUcGDtyROTP35QD/UMxcMOhPq1T28h6D4ciEyustDWesjxnwY2M4ZbtL3TR66NQ2jgaCg==",
   "algorithm": "Ed25519"
 }
