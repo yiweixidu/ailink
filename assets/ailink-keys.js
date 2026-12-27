@@ -29,6 +29,14 @@ window.AILINK_KEYS = {
       status: "demo",
       not_before: null,
       not_after: null
+    },
+    {
+      kid: "2026a",
+      alg: "Ed25519",
+      public: "HYT5F8hT+YcdTrcGECYrcxRww26SITeoBZu2vLWIokg=",
+      status: "active",
+      not_before: "2026-12-27",
+      not_after: null
     }
     /* ,{
       kid: "2027a",
