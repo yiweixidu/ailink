@@ -35,8 +35,13 @@ def run(*args, cwd=None):
     used to add fixture documents to tools/issued/ and the real register,
     so --audit then reported duplicates that no one had issued."""
     env = dict(os.environ, AILINK_ARCHIVE=ARCHIVE)
+    # encoding is explicit: with text=True alone Python decodes using the
+    # platform's locale encoding, which on Windows is the ANSI code page
+    # (cp1252), while sign.py and node both emit UTF-8. The canonical-JSON
+    # vectors are deliberately non-ASCII, so that mismatch is not theoretical.
     return subprocess.run([sys.executable, str(HERE / "sign.py"), *args],
-                          capture_output=True, text=True, cwd=cwd or ROOT, env=env)
+                          capture_output=True, text=True, encoding="utf-8",
+                          cwd=cwd or ROOT, env=env)
 
 
 # ---------------------------------------------------------------- canonical
@@ -71,7 +76,7 @@ console.log(JSON.stringify(JSON.parse(process.argv[1]).map(canonical)));
 """
     verify_js = str(ROOT / "assets" / "ailink-verify.js")
     out = subprocess.run(["node", "-e", js, json.dumps(prepared, ensure_ascii=False), verify_js],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, encoding="utf-8")
     if out.returncode != 0:
         return check("cross-language canonical bytes", False, out.stderr.strip()[:120])
     jsv = json.loads(out.stdout)
@@ -156,7 +161,7 @@ def atomic_write():
     with tempfile.TemporaryDirectory() as tmp:
         target = pathlib.Path(tmp) / "deep" / "a.json"
         sign.write_atomic(target, "hello")
-        check("write_atomic creates missing directories", target.read_text() == "hello")
+        check("write_atomic creates missing directories", target.read_text(encoding="utf-8") == "hello")
         leftovers = list(target.parent.glob(".tmp-*"))
         check("write_atomic leaves no temporary file behind", not leftovers)
 
@@ -171,7 +176,7 @@ def round_trip():
                 "--out", str(out))
         check("a pre-registration signs", r.returncode == 0, r.stderr.strip()[:90])
         if out.exists():
-            doc = json.loads(out.read_text())
+            doc = json.loads(out.read_text(encoding="utf-8"))
             import hashlib
             raw = hashlib.sha256(plan.read_bytes()).hexdigest()
             check("the plan is hashed as raw bytes, not decoded text",
@@ -197,13 +202,13 @@ def fixture_line_endings():
     plan = ROOT / "tools" / "fixtures" / "plan.md"
     raw = plan.read_bytes()
     check("the fixture has no CRLF line endings", b"\r\n" not in raw)
-    doc = json.loads((ROOT / "sample-precommit.json").read_text())
+    doc = json.loads((ROOT / "sample-precommit.json").read_text(encoding="utf-8"))
     check("the fixture still matches the hash in the signed sample",
           hashlib.sha256(raw).hexdigest() == doc["payload"]["plan_sha256"],
           "if this fails on Windows, check .gitattributes")
     attrs = (ROOT / ".gitattributes")
     check(".gitattributes protects the fixtures",
-          attrs.exists() and "tools/fixtures/** -text" in attrs.read_text())
+          attrs.exists() and "tools/fixtures/** -text" in attrs.read_text(encoding="utf-8"))
 
 
 print("signing tool")

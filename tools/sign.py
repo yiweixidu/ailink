@@ -148,7 +148,7 @@ def load_key(kid: str):
         sys.exit(f"no key {kid!r} at {path}.\n"
                  f"keys on this machine: {have or 'none'}\n"
                  f"make one with: python tools/sign.py --keygen --kid {kid}")
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     return Ed25519PrivateKey.from_private_bytes(base64.b64decode(data["private"]))
 
 
@@ -268,8 +268,11 @@ def cmd_certificate(a) -> None:
         # was completed. The key's lifetime bounds signing, not the history a
         # document attests: a key made today may certify a course finished
         # years ago. Self-asserted from this machine's clock, like
-        # committed_at, and no more trustworthy than that.
-        "issued_at": datetime.date.today().isoformat(),
+        # committed_at, and no more trustworthy than that. In UTC, so it
+        # agrees with the date in register.jsonl wherever the signer happens
+        # to be sitting.
+        "issued_at": datetime.datetime.now(datetime.timezone.utc)
+                       .date().isoformat(),
     }
     if a.employer:
         # The CPMT requires an attestation to name the employer when the
@@ -333,7 +336,7 @@ def audit() -> None:
     problems, seen = [], set()
     pubs = {}
     for kf in sorted(KEYS.glob("*.json")) if KEYS.exists() else []:
-        d = json.loads(kf.read_text())
+        d = json.loads(kf.read_text(encoding="utf-8"))
         pubs[d["kid"]] = Ed25519PublicKey.from_public_bytes(base64.b64decode(d["public"]))
 
     for row in rows:
