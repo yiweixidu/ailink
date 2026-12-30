@@ -3,21 +3,25 @@ window.TRANSLATIONS = {
     nav_home: "Home", nav_python: "Python", nav_training: "Training", nav_review: "Review",
     nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificates", nav_audit: "Audit",
 
-    eyebrow: "Line C &middot; Review and re-analysis",
-    head_title: "Someone outside the lab reads the analysis",
-    head_sub: "Reviewers and journals increasingly ask whether the numbers were checked by anyone who was not hoping for a particular answer. This is that check: an independent read of your code and statistics, or a re-analysis of the raw data with the group labels hidden from me.",
-    head_btn: "Describe your dataset",
+    eyebrow: "Planned &middot; not currently offered",
 
-    svc_title: "Two ways to use it",
+    notyet_b: "Independent verification is the last thing AILINK will offer, not the first. Three conditions must be met before a single engagement is accepted: a track record from published work where the method was used and could be checked by others; governance that separates the person selling from the person judging, including directors independent of any client; and a second qualified reviewer, so that no finding rests on one person&rsquo;s opinion. None of the three is in place. Selling this before they are would be selling the thing the service exists to rule out.",
+
+    notyet_t: "Why it is not open yet",
+    head_title: "Someone outside the lab reads the analysis",
+    head_sub: "Reviewers and journals increasingly ask whether the numbers were checked by anyone who was not hoping for a particular answer. This page describes that check &mdash; an independent read of your code and statistics, or a re-analysis of the raw data with the group labels hidden from me. <strong>It is not yet on offer.</strong> What follows is the design, and the conditions AILINK has set for itself before taking the first engagement.",
+    head_btn: "See what is available now",
+
+    svc_title: "The two forms it will take",
     c1_t: "C &middot; Analysis review",
     c1_b: "You send the code and the processed data. I rerun it, check the statistics against the design, and report what I find: tests that do not match the data structure, pseudo-replication, selective exclusion, a pipeline that cannot be reproduced from what is written down. You get a written report and a working copy of the analysis.",
     c2_t: "C+ &middot; Blinded re-analysis",
     c2_b: "You send the raw data with the group labels replaced by neutral codes, and your pre-specified question. I analyse it without knowing which arm is which, and send the result before you tell me. Then the key is unsealed. This is the strongest version, and the only one that answers a reviewer who doubts the direction of the effect.",
     find_t: "The finding goes where it goes",
-    find_b: "The report says what the data support. If it does not support your conclusion, that is what the report says, and you still owe the fee. A review that can only confirm you is worth nothing to a reviewer and nothing to you. You are free never to use the report &mdash; it is yours, and nothing is published by us &mdash; but it will not be rewritten to a preferred conclusion.",
+    find_b: "The report says what the data support. If it does not support your conclusion, that is what the report will say, and the engagement will still be chargeable. A review that can only confirm you is worth nothing to a reviewer and nothing to you. You are free never to use the report &mdash; it is yours, and nothing is published by us &mdash; but it will not be rewritten to a preferred conclusion.",
 
     proto_title: "What you are paying for: the protocol",
-    proto_intro: "Kollata, the agent that does the cross-platform checking, is free and open source. You can run it yourself, on your own machine, on this same data. What a lab cannot do for itself is run a check under constraints that someone outside can verify afterwards &mdash; and that is the whole of what a review buys.",
+    proto_intro: "Kollata, the agent that does the cross-platform checking, is free and open source. You can run it yourself, on your own machine, on this same data. What a lab cannot do for itself is run a check under constraints that someone outside can verify afterwards &mdash; and that is the whole of what a review will sell.",
     p1_t: "Blinding",
     p1_b: "Group labels are replaced by neutral codes before the data reaches me. I cannot steer the analysis toward the answer you are hoping for, because I do not know which arm is which. Your lab holds the key, so your lab cannot blind itself &mdash; this one is impossible from the inside, not merely harder.",
     p2_t: "Pre-registration, signed",
@@ -40,10 +44,10 @@ window.TRANSLATIONS = {
     out2: "Writing or co-writing the manuscript",
     out3: "Any statement about research misconduct &mdash; that is for your institution, not for me",
     out4: "Regulated submissions (GLP, GCP, clinical trial dossiers)",
-    scope_note: "Fees are quoted per dataset once I have seen its shape and the question. Send the design and the row count, not the data, to start.",
+    scope_note: "No fees are published, because no engagement can be accepted yet. Please do not send data or a description of a dataset in the expectation of a review; when the three conditions above are met, this page will say so and will carry the terms.",
 
     ind_title: "Independence",
-    ind_b1: "Review work (this page) and audit work are kept apart on purpose. AILINK will not audit an institution that has received review or training work from us within the previous three years, and will not review the work of an institution it is auditing. A check is only worth what its independence is worth, and the cheapest way to lose that is to sell both to the same client in the same year.",
+    ind_b1: "Review work (this page) and audit work are kept apart on purpose. One rule governs every service line and every channel: a laboratory, and the principal investigator personally, is excluded from verification work for three years after the end of any qualifying relationship with AILINK &mdash; co-authorship, access to unpublished data, a paid engagement, delivery or maintenance of a custom system, or an advisory arrangement &mdash; and in no case earlier than three years after publication of any jointly authored work, whichever date falls later. A check is only worth what its independence is worth, and the cheapest way to lose that is to sell both to the same client in the same year.",
     ind_b2: "If you are not sure which of the two you need, say what the check is for &mdash; a journal, a funder, an internal doubt &mdash; and we will tell you which one applies, including when the answer is that we cannot take the work.",
     conf_t: "Your data",
     conf_b: "Data you send is held only for the engagement, on encrypted storage, and is deleted on your word when the report is delivered. Nothing is reused as teaching material, and nothing about your work appears on this site. If your data cannot leave your institution, the analysis can be run on your machines instead.",
@@ -54,12 +58,16 @@ window.TRANSLATIONS = {
     nav_home: "Accueil", nav_python: "Python", nav_training: "Formation", nav_review: "R&eacute;vision",
     nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificats", nav_audit: "Audit",
 
-    eyebrow: "Volet C &middot; R&eacute;vision et r&eacute;analyse",
-    head_title: "Quelqu'un hors du laboratoire lit l'analyse",
-    head_sub: "Les &eacute;valuateurs et les revues demandent de plus en plus si les chiffres ont &eacute;t&eacute; v&eacute;rifi&eacute;s par quelqu'un qui n'esp&eacute;rait pas un r&eacute;sultat pr&eacute;cis. C'est cette v&eacute;rification : une lecture ind&eacute;pendante de votre code et de vos statistiques, ou une r&eacute;analyse des donn&eacute;es brutes dont les &eacute;tiquettes de groupe me sont cach&eacute;es.",
-    head_btn: "D&eacute;crivez votre jeu de donn&eacute;es",
+    eyebrow: "Pr&eacute;vu &middot; non offert pour l&rsquo;instant",
 
-    svc_title: "Deux fa&ccedil;ons de l'utiliser",
+    notyet_b: "La v&eacute;rification ind&eacute;pendante sera la derni&egrave;re chose qu&rsquo;AILINK offrira, pas la premi&egrave;re. Trois conditions doivent &ecirc;tre remplies avant d&rsquo;accepter le moindre mandat&nbsp;: un bilan tir&eacute; de travaux publi&eacute;s o&ugrave; la m&eacute;thode a servi et a pu &ecirc;tre v&eacute;rifi&eacute;e par d&rsquo;autres&nbsp;; une gouvernance qui s&eacute;pare la personne qui vend de celle qui juge, avec des administrateurs ind&eacute;pendants de tout client&nbsp;; et une deuxi&egrave;me personne qualifi&eacute;e pour la r&eacute;vision, afin qu&rsquo;aucun constat ne repose sur l&rsquo;avis d&rsquo;une seule. Aucune des trois n&rsquo;est en place. Vendre ce service avant le serait vendre pr&eacute;cis&eacute;ment ce qu&rsquo;il existe pour &eacute;carter.",
+
+    notyet_t: "Pourquoi ce n&rsquo;est pas encore ouvert",
+    head_title: "Quelqu'un hors du laboratoire lit l'analyse",
+    head_sub: "Les &eacute;valuateurs et les revues demandent de plus en plus si les chiffres ont &eacute;t&eacute; v&eacute;rifi&eacute;s par quelqu&rsquo;un qui n&rsquo;esp&eacute;rait pas un r&eacute;sultat pr&eacute;cis. Cette page d&eacute;crit cette v&eacute;rification &mdash; une lecture ind&eacute;pendante de votre code et de vos statistiques, ou une r&eacute;analyse des donn&eacute;es brutes dont les &eacute;tiquettes de groupe me sont cach&eacute;es. <strong>Elle n&rsquo;est pas encore offerte.</strong> Ce qui suit en est la conception, ainsi que les conditions qu&rsquo;AILINK s&rsquo;impose avant d&rsquo;accepter un premier mandat.",
+    head_btn: "Voir ce qui est disponible maintenant",
+
+    svc_title: "Les deux formes qu&rsquo;elle prendra",
     c1_t: "C &middot; R&eacute;vision de l'analyse",
     c1_b: "Vous envoyez le code et les donn&eacute;es trait&eacute;es. Je le r&eacute;ex&eacute;cute, je confronte les statistiques au plan exp&eacute;rimental et je rapporte ce que je trouve : des tests qui ne correspondent pas &agrave; la structure des donn&eacute;es, de la pseudo-r&eacute;plication, des exclusions s&eacute;lectives, un pipeline impossible &agrave; reproduire &agrave; partir de ce qui est &eacute;crit. Vous recevez un rapport &eacute;crit et une copie fonctionnelle de l'analyse.",
     c2_t: "C+ &middot; R&eacute;analyse &agrave; l'aveugle",
@@ -91,7 +99,7 @@ window.TRANSLATIONS = {
     out2: "R&eacute;diger ou cor&eacute;diger le manuscrit",
     out3: "Toute d&eacute;claration d'inconduite en recherche &mdash; cela rel&egrave;ve de votre &eacute;tablissement, pas de moi",
     out4: "Soumissions r&eacute;glement&eacute;es (BPL, BPC, dossiers d'essais cliniques)",
-    scope_note: "Les honoraires sont devis&eacute;s par jeu de donn&eacute;es, une fois que j'en ai vu la forme et la question. Pour commencer, envoyez le plan exp&eacute;rimental et le nombre de lignes, pas les donn&eacute;es.",
+    scope_note: "Aucun tarif n&rsquo;est publi&eacute;, car aucun mandat ne peut encore &ecirc;tre accept&eacute;. Merci de ne pas envoyer de donn&eacute;es ni de description de jeu de donn&eacute;es en vue d&rsquo;une r&eacute;vision&nbsp;; lorsque les trois conditions ci-dessus seront remplies, cette page le dira et en portera les modalit&eacute;s.",
 
     ind_title: "Ind&eacute;pendance",
     ind_b1: "Les travaux de r&eacute;vision (cette page) et les travaux d'audit sont volontairement s&eacute;par&eacute;s. AILINK n'auditera pas un &eacute;tablissement ayant re&ccedil;u de notre part des travaux de r&eacute;vision ou de formation au cours des trois ann&eacute;es pr&eacute;c&eacute;dentes, et ne r&eacute;visera pas les travaux d'un &eacute;tablissement qu'elle audite. Une v&eacute;rification ne vaut que ce que vaut son ind&eacute;pendance, et la fa&ccedil;on la plus facile de la perdre est de vendre les deux au m&ecirc;me client la m&ecirc;me ann&eacute;e.",

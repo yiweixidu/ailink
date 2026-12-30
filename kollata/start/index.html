@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configure a Kollata run &middot; AILINK</title>
+<link rel="canonical" href="https://ailink.ca/kollata/start/">
+<meta property="og:url" content="https://ailink.ca/kollata/start/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AILINK">
+<meta name="description" content="Build a Kollata run profile in the browser: state the claim, choose the agents and the evidence floor, and take the YAML back to your own machine. No account, no API key on this page, nothing sent anywhere.">
+<link rel="icon" type="image/png" href="../../red-png-square.png">
+<link rel="stylesheet" href="../../assets/fontawesome.css">
+<link rel="stylesheet" href="../../assets/inter.css">
+<link rel="stylesheet" href="../../assets/ailink.css">
+<style>
+/* Scoped to this page: the configurator is the only place these appear. */
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.cfg-grid{grid-template-columns:1fr}}
+.agent-group{margin-bottom:14px}
+.agent-group h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.agent-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.86rem;cursor:pointer}
+.agent-id{font-weight:700;min-width:26px}
+.agent-plat{flex:1}
+.agent-max{opacity:.6;font-size:.78rem;white-space:nowrap}
+.agent-cred{font-size:.7rem;padding:1px 6px;border-radius:4px;background:rgba(200,120,0,.16);white-space:nowrap}
+pre.yaml{max-height:460px;overflow:auto;padding:14px;border-radius:8px;font-size:.78rem;line-height:1.55;white-space:pre;background:rgba(127,127,127,.09)}
+.cov{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.cov b{font-size:1.5rem}
+code.cmd{display:block;padding:10px 12px;border-radius:6px;background:rgba(127,127,127,.09);font-size:.8rem;overflow-x:auto;margin:6px 0}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><a href="../../">AILINK<span>.</span></a></div>
+  <button class="menu-icon" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../../" data-i18n="nav_home">Home</a>
+    <a href="../../python/" data-i18n="nav_python">Python</a>
+    <a href="../../training/" data-i18n="nav_training">Training</a>
+    <a href="../../review/" data-i18n="nav_review">Review</a>
+    <a href="../../kollata/" class="current" data-i18n="nav_projects">Kollata</a>
+    <a href="../../contact/" data-i18n="nav_contact">Contact</a>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <div class="page-head">
+      <h2><i class="fas fa-sliders"></i> <span data-i18n="st_title">Configure a run</span></h2>
+      <p data-i18n="st_sub">State the claim, pick the agents, take the profile back to your own machine. This page is static: nothing you type is sent anywhere, and your API key never appears here. Kollata itself is not yet released &mdash; see the note below before you plan around it.</p>
+    </div>
+
+    <div class="cfg-grid">
+
+      <div class="feature-block">
+        <h3 data-i18n="st_form_h">The run</h3>
+
+        <div class="form-group">
+          <label for="profile" data-i18n="st_profile_l">Project profile</label>
+          <select id="profile">
+            <option value="influenza-bnab" data-i18n="st_profile_flu">Influenza bnAb epitopes (14 agents)</option>
+            <option value="generic-lifesci" data-i18n="st_profile_gen">Generic life science (5 agents)</option>
+          </select>
+          <p class="small" data-i18n="st_profile_h">The profile carries the evidence ladder and the coordinate normaliser. Everything domain-specific lives here; the engine knows none of it.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="claim" data-i18n="st_claim_l">The claim to check</label>
+          <textarea id="claim" rows="4" data-i18n-placeholder="st_claim_p" placeholder="One checkable sentence. A research programme is not a claim."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="antigen" data-i18n="st_antigen_l">Antigen or target</label>
+          <input type="text" id="antigen" data-i18n-placeholder="st_antigen_p" placeholder="HA stem central-helix supersite">
+        </div>
+
+        <div class="form-group">
+          <label for="subtypes" data-i18n="st_sub_l">Must hold across</label>
+          <input type="text" id="subtypes" data-i18n-placeholder="st_sub_p" placeholder="influenza A groups 1 and 2">
+        </div>
+
+        <div class="form-group">
+          <label for="hosts" data-i18n="st_hosts_l">Host scope</label>
+          <input type="text" id="hosts" data-i18n-placeholder="st_hosts_p" placeholder="human, avian, swine">
+        </div>
+
+        <div class="form-group">
+          <label for="floor" data-i18n="st_floor_l">Evidence floor</label>
+          <select id="floor">
+            <option value="L1">L1 &mdash; bioinformatic conservation and above</option>
+            <option value="L2">L2 &mdash; solved structures and above</option>
+            <option value="L4" selected>L4 &mdash; neutralisation and above</option>
+            <option value="L5">L5 &mdash; passive protection and above</option>
+            <option value="L8">L8 &mdash; clinical only</option>
+          </select>
+          <p class="small" data-i18n="st_floor_h">Records below the floor are still collected and shown. They do not enter the verdict.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="provider" data-i18n="st_prov_l">Your LLM account</label>
+          <select id="provider">
+            <option value="anthropic">Anthropic</option>
+            <option value="openai">OpenAI</option>
+            <option value="azure-openai">Azure OpenAI</option>
+            <option value="ollama">Ollama (local)</option>
+            <option value="other">Other (OpenAI-compatible)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="model" data-i18n="st_model_l">Model identifier</label>
+          <input type="text" id="model" data-i18n-placeholder="st_model_p" placeholder="the model id your account uses">
+        </div>
+
+        <div class="notice warn">
+          <h4 data-i18n="st_key_t">Your key does not go here</h4>
+          <p data-i18n="st_key_b">There is no field for it on this page and there never will be. Kollata reads your key from an environment variable or your operating system&rsquo;s credential store at run time. The institution that approved your LLM account is the one you are still using; AILINK sits nowhere in that path.</p>
+        </div>
+      </div>
+
+      <div class="feature-block">
+        <h3 data-i18n="st_agents_h">Agents</h3>
+        <p class="small" data-i18n="st_agents_sub">Each agent wraps exactly one platform and declares the highest evidence level it may emit. The ceiling is enforced by the engine, so a prediction agent cannot report an experimental result however a paper describes it.</p>
+        <div id="agentList"></div>
+
+        <div class="cov">
+          <b id="covCount">&mdash;</b>
+          <span class="small"><span data-i18n="st_cov_l">coverage</span> &middot; <span id="covNote"></span></span>
+        </div>
+        <p class="small" data-i18n="st_cov_h">Coverage goes on the report&rsquo;s first page. A low figure does not stop a run; it qualifies the verdict, and an agent that fails in production lowers this number rather than failing the run.</p>
+
+        <h3 style="margin-top:26px" data-i18n="st_out_h">Run profile</h3>
+        <pre class="yaml" id="yamlOut"></pre>
+        <div class="hero-btns">
+          <button type="button" id="copyBtn" class="btn btn-primary" data-i18n="st_copy">Copy</button>
+          <button type="button" id="dlBtn" class="btn btn-outline" data-i18n="st_dl">Download kollata-run.yaml</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="feature-block" style="margin-top:28px">
+      <h3 data-i18n="st_run_h">Then run it</h3>
+      <div class="notice warn"><h4 data-i18n="st_nr_t">There is nothing to install yet</h4><p data-i18n="st_nr_b">Kollata is specified, not released. The commands below are the intended interface, published so the design can be read and argued with &mdash; they will not work today. The profile this page produces is a real file in the real format, and it will run unchanged when the implementation exists.</p></div>
+      <p data-i18n="st_run_b">The intended shape, on your own machine. Kollata will need network access to the platforms it queries and to your own model provider, and nothing else.</p>
+      <code class="cmd">git clone https://github.com/yiweixidu/ailink.git &amp;&amp; cd ailink/kollata</code>
+      <code class="cmd">pip install -e .</code>
+      <code class="cmd">export KOLLATA_LLM_KEY=...   # your own key, from your own account</code>
+      <code class="cmd">kollata run kollata-run.yaml --out ./report</code>
+      <p class="small" data-i18n="st_run_note">The run writes an HTML report, a JSON record file and a CSV evidence table. JSON is canonical; the CSV is flattened for convenience and says so in its header. Every record carries the endpoint, the query sent, a UTC timestamp and the hash of the archived raw response, so any number in the report can be traced back without trusting the renderer.</p>
+      <div class="hero-btns">
+        <a href="../report/" class="btn btn-primary" data-i18n="st_see">See a finished report</a>
+        <a href="../" class="btn btn-outline" data-i18n="st_back">Back to Kollata</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <div>&copy; 2026 ailink.ca (non-profit)</div>
+      <div class="small" data-i18n="footer_license">Code MIT &middot; Content CC BY 4.0</div>
+      <div class="footer-nav small">
+        <a href="../../" data-i18n="nav_home">Home</a>
+        <a href="../../python/" data-i18n="nav_python">Python</a>
+        <a href="../../review/" data-i18n="nav_review">Review</a>
+        <a href="../../certificate/" data-i18n="nav_certificate">Certificates</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="social-icons">
+        <a href="https://github.com/yiweixidu/ailink" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/company/ailink" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div>
+        <button id="langEnBtn" type="button" class="lang-toggle" aria-pressed="false" lang="en">EN</button>
+        <span class="lang-separator">|</span>
+        <button id="langFrBtn" type="button" class="lang-toggle" aria-pressed="false" lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/i18n-kollata-start.js"></script>
+<script src="../../assets/ailink.js"></script>
+<script src="../../assets/kollata-config.js"></script>
+</body>
+</html>

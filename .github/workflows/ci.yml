@@ -29,6 +29,9 @@ jobs:
       - name: bilingual keys, fallbacks and links, across every page
         run: npm run check
 
+      - name: the Kollata pages, including that no field asks for a secret
+        run: node tools/gate-kollata.js
+
       - name: the verifiers, including that the demo key cannot pass
         run: node tools/test_verify.mjs
 
