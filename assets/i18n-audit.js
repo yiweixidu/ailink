@@ -3,7 +3,11 @@ window.TRANSLATIONS = {
     nav_home: "Home", nav_python: "Python", nav_training: "Training",
     nav_review: "Review", nav_contact: "Contact",
 
-    eyebrow: "Line D &middot; Audit",
+    eyebrow: "Planned &middot; not currently offered",
+
+    notyet_b: "Audit and review are the same final step and open together, under the same three conditions: a published track record, governance that separates selling from judging, and a second qualified reviewer. None is in place. This page describes the intended service so that it can be read and criticised in advance; no commission can be accepted today.",
+
+    notyet_t: "Not open for commissions yet",
     head_title: "An audit is not a review you paid more for",
     head_sub: "An audit is commissioned by someone other than the people whose work is being examined &mdash; a department head, a funder, a journal, a board. The findings go to whoever commissioned it, and they are not negotiated with the lab.",
 
@@ -26,7 +30,7 @@ window.TRANSLATIONS = {
     r3_b: "An audit reports what the data and the code show. Whether that amounts to misconduct is a determination for the institution's own integrity process, under its own rules, with the protections those rules give the people involved. We describe; we do not accuse.",
     r4_t: "Not a regulated audit",
     r4_b: "This is not a GLP or GCP inspection, not a financial audit, and carries no legal standing of its own. It is an expert examination, and its weight is the weight of the reasoning in the report.",
-    cta: "Commission an audit",
+    cta: "Read the conditions in full",
     nav_audit: "Audit",
     footer_license: "Code MIT &middot; Content CC BY 4.0"
   },
@@ -35,7 +39,11 @@ window.TRANSLATIONS = {
     nav_home: "Accueil", nav_python: "Python", nav_training: "Formation",
     nav_review: "R&eacute;vision", nav_contact: "Contact",
 
-    eyebrow: "Volet D &middot; Audit",
+    eyebrow: "Pr&eacute;vu &middot; non offert pour l&rsquo;instant",
+
+    notyet_b: "L&rsquo;audit et la r&eacute;vision forment la m&ecirc;me derni&egrave;re &eacute;tape et s&rsquo;ouvriront ensemble, sous les m&ecirc;mes trois conditions&nbsp;: un bilan publi&eacute;, une gouvernance qui s&eacute;pare la vente du jugement, et une deuxi&egrave;me personne qualifi&eacute;e pour la r&eacute;vision. Aucune n&rsquo;est en place. Cette page d&eacute;crit le service pr&eacute;vu afin qu&rsquo;il puisse &ecirc;tre lu et critiqu&eacute; d&rsquo;avance&nbsp;; aucun mandat ne peut &ecirc;tre accept&eacute; aujourd&rsquo;hui.",
+
+    notyet_t: "Pas encore ouvert aux mandats",
     head_title: "Un audit n'est pas une r&eacute;vision plus ch&egrave;re",
     head_sub: "Un audit est command&eacute; par quelqu'un d'autre que les personnes dont le travail est examin&eacute; &mdash; un chef de d&eacute;partement, un organisme subventionnaire, une revue, un conseil. Les constats vont &agrave; celui qui a command&eacute; l'audit et ne se n&eacute;gocient pas avec le laboratoire.",
 
@@ -58,7 +66,7 @@ window.TRANSLATIONS = {
     r3_b: "Un audit rapporte ce que montrent les donn&eacute;es et le code. Savoir si cela constitue une inconduite rel&egrave;ve du processus d'int&eacute;grit&eacute; de l'&eacute;tablissement, selon ses propres r&egrave;gles et avec les protections qu'elles accordent aux personnes vis&eacute;es. Nous d&eacute;crivons ; nous n'accusons pas.",
     r4_t: "Ce n'est pas un audit r&eacute;glement&eacute;",
     r4_b: "Il ne s'agit ni d'une inspection BPL ou BPC, ni d'un audit financier, et cela n'a aucune port&eacute;e juridique propre. C'est un examen d'expert, et son poids est celui du raisonnement contenu dans le rapport.",
-    cta: "Commander un audit",
+    cta: "Lire les conditions en entier",
     nav_audit: "Audit",
     footer_license: "Code MIT &middot; Contenu CC BY 4.0"
   }
