@@ -45,6 +45,8 @@ PUBLISH = [
     "preregistration/index.html",
     "contact/index.html",
     "kollata/index.html",
+    "kollata/start/index.html",
+    "kollata/report/index.html",
     "fitbeat/privacy-policy.html",
     "fitbeat/politique-de-confidentialite.html",
     "python/index.html",
