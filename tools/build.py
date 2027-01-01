@@ -47,8 +47,6 @@ PUBLISH = [
     "kollata/index.html",
     "kollata/start/index.html",
     "kollata/report/index.html",
-    "fitbeat/privacy-policy.html",
-    "fitbeat/politique-de-confidentialite.html",
     "python/index.html",
     "python/data.json",
     "python/versions.json",
@@ -56,9 +54,13 @@ PUBLISH = [
     # from python/index.html below. Keeping a second copy of the page in
     # source is what produced the broken links in the first place.
     "python/*/data.json",
-    # the old flat addresses, kept only as redirect stubs
-    "training.html", "review.html", "audit.html",
-    "certificate.html", "precommit.html",
+    # /training, /review, /audit and /certificate are directories. A flat page
+    # of the same name shadows the directory on GitHub Pages, so the stub was
+    # answering /review/ with a redirect to /review/ and looping; the real page
+    # was reachable only at /review/index.html. Deleting the stubs restores the
+    # normal behaviour, where /review redirects to /review/ on its own.
+    # precommit has no directory of its own, so its stub stays.
+    "precommit.html",
 ]
 
 # Nothing matching these may ever appear in dist/, whatever the whitelist says.
@@ -307,11 +309,9 @@ def archived_editions() -> list:
 def extras(staged) -> None:
     """Files the site should have and did not: a 404, robots, a sitemap, and
     the licence texts the README promises."""
-    # Every published page, not only the ones called index.html: the two
-    # fitbeat privacy pages are named for themselves and were silently left
-    # out of the sitemap. Redirect stubs are excluded — they carry noindex.
-    REDIRECTS = {"training.html", "review.html", "audit.html",
-                 "certificate.html", "precommit.html"}
+    # Every published page, not only the ones called index.html. Redirect
+    # stubs are excluded — they carry noindex.
+    REDIRECTS = {"precommit.html"}
     urls = []
     for _, rel in staged:
         if not rel.endswith(".html") or rel in REDIRECTS or rel == "404.html":
