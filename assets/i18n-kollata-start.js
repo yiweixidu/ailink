@@ -49,7 +49,9 @@ window.TRANSLATIONS = {
     st_run_h: "Then run it",
     st_run_note: "The run writes an HTML report, a JSON record file and a CSV evidence table. JSON is canonical; the CSV is flattened for convenience and says so in its header. Every record carries the endpoint, the query sent, a UTC timestamp and the hash of the archived raw response, so any number in the report can be traced back without trusting the renderer.",
     st_see: "See a finished report",
-    st_sub: "State the claim, pick the agents, take the profile back to your own machine. This page is static: nothing you type is sent anywhere, and your API key never appears here. Kollata itself is not yet released &mdash; see the note below before you plan around it.",
+    st_sub: "State the claim, pick the agents, take the profile back to your own machine.",
+    st_static_t: "Nothing on this page is submitted",
+    st_static_b: "This page is static. Nothing you type is sent anywhere, no account is created, no file is uploaded, and your API key never appears here &mdash; the profile is built in your browser and saved to your own machine. Kollata itself is not yet released; see the note below before you plan around it.",
     st_sub_l: "Must hold across",
     st_sub_p: "influenza A groups 1 and 2",
     st_title: "Configure a run"
@@ -104,7 +106,9 @@ window.TRANSLATIONS = {
     st_run_h: "Puis ex&eacute;cutez-le",
     st_run_note: "L&rsquo;ex&eacute;cution produit un rapport HTML, un fichier JSON d&rsquo;enregistrements et un tableau CSV des preuves. Le JSON fait foi ; le CSV est aplati par commodit&eacute; et le dit dans son ent&ecirc;te. Chaque enregistrement porte le point d&rsquo;acc&egrave;s, la requ&ecirc;te envoy&eacute;e, un horodatage UTC et l&rsquo;empreinte de la r&eacute;ponse brute archiv&eacute;e : tout chiffre du rapport se remonte sans avoir &agrave; faire confiance &agrave; l&rsquo;affichage.",
     st_see: "Voir un rapport termin&eacute;",
-    st_sub: "&Eacute;noncez l&rsquo;affirmation, choisissez les agents, rapportez le profil sur votre propre machine. Cette page est statique&nbsp;: rien de ce que vous saisissez n&rsquo;est transmis, et votre cl&eacute; d&rsquo;API n&rsquo;appara&icirc;t jamais ici. Kollata lui-m&ecirc;me n&rsquo;est pas encore publi&eacute; &mdash; lisez la note ci-dessous avant de b&acirc;tir vos plans dessus.",
+    st_sub: "&Eacute;noncez l&rsquo;affirmation, choisissez les agents, rapportez le profil sur votre propre machine.",
+    st_static_t: "Rien sur cette page n&rsquo;est transmis",
+    st_static_b: "Cette page est statique. Rien de ce que vous saisissez n&rsquo;est envoy&eacute;, aucun compte n&rsquo;est cr&eacute;&eacute;, aucun fichier n&rsquo;est t&eacute;l&eacute;vers&eacute;, et votre cl&eacute; d&rsquo;API n&rsquo;appara&icirc;t jamais ici &mdash; le profil est construit dans votre navigateur et enregistr&eacute; sur votre propre machine. Kollata lui-m&ecirc;me n&rsquo;est pas encore publi&eacute;&nbsp;; lisez la note ci-dessous avant de b&acirc;tir vos plans dessus.",
     st_sub_l: "Doit tenir sur",
     st_sub_p: "grippe A, groupes 1 et 2",
     st_title: "Configurer une ex&eacute;cution"
