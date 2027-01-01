@@ -1,8 +1,5 @@
 window.TRANSLATIONS = {
   en: {
-    ref_b: "Certificate holders are welcome to refer Kollata to other researchers, labs and institutions. Where a referral leads to a paid custom agent engagement, the referred lab gets 5% off its first one. The discount goes to that lab and never to you &mdash; you are not paid for referring, and nothing you do here gives you a stake in whether an engagement happens. It never applies to an independent verification engagement. There is nothing to sign up for and nothing to track on your side; tell them to mention your name.",
-    ref_link: "The full rule is on the Kollata page &rarr;",
-    ref_t: "If you want to pass it on",
     nav_home: "Home", nav_python: "Python", nav_training: "Training", nav_review: "Review",
     nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificates", nav_audit: "Audit",
 
@@ -40,9 +37,6 @@ window.TRANSLATIONS = {
   },
 
   fr: {
-    ref_b: "Les titulaires d&rsquo;une attestation peuvent recommander Kollata &agrave; d&rsquo;autres chercheurs, laboratoires et &eacute;tablissements. Lorsqu&rsquo;une recommandation m&egrave;ne &agrave; un mandat payant de construction d&rsquo;agents sur mesure, le laboratoire recommand&eacute; obtient 5 % de rabais sur son premier mandat. Le rabais va &agrave; ce laboratoire et jamais &agrave; vous : vous n&rsquo;&ecirc;tes pas r&eacute;mun&eacute;r&eacute; pour recommander, et rien ici ne vous donne d&rsquo;int&eacute;r&ecirc;t &agrave; ce qu&rsquo;un mandat ait lieu. Cela ne s&rsquo;applique jamais &agrave; un mandat de v&eacute;rification ind&eacute;pendante. Il n&rsquo;y a aucune inscription et rien &agrave; suivre de votre c&ocirc;t&eacute; : dites-leur simplement de mentionner votre nom.",
-    ref_link: "La r&egrave;gle compl&egrave;te se trouve sur la page Kollata &rarr;",
-    ref_t: "Si vous souhaitez le transmettre",
     nav_home: "Accueil", nav_python: "Python", nav_training: "Formation", nav_review: "R&eacute;vision",
     nav_projects: "Kollata", nav_contact: "Contact", nav_certificate: "Certificats", nav_audit: "Audit",
 
