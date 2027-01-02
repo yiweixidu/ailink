@@ -10,35 +10,41 @@
 
   /* ---- agent catalogue -------------------------------------------------
      Each entry mirrors the manifest an agent declares at registration.
-     max_level is enforced by the engine, not by the grader: a prediction
-     agent physically cannot emit an experimental evidence level.          */
+     Evidence type is read from the record, not from the database it came
+     from. `emits` is set only for a resource that can emit exactly one
+     type; the registry enforces it, so such an agent physically cannot
+     report another kind of result however a paper describes it. A null
+     means the describer reads the type from each record.
+     ConSurf is absent on purpose: conservation mapping is computed in
+     process and is not a retrieval platform, so it is not an agent and
+     does not count towards coverage.                                      */
   var AGENTS = [
-    { id: 'A1', group: 'A', platform: 'RCSB PDB / PDBe',        max: 'L2', cred: false },
-    { id: 'A2', group: 'A', platform: 'SAbDab',                 max: 'L2', cred: false },
-    { id: 'A3', group: 'A', platform: 'Foldseek',               max: 'L1', cred: false },
-    { id: 'A4', group: 'A', platform: 'AlphaFold DB',           max: 'L0', cred: false },
-    { id: 'A5', group: 'A', platform: 'ConSurf',                max: 'L1', cred: false },
-    { id: 'B1', group: 'B', platform: 'UniProt',                max: 'L1', cred: false },
-    { id: 'B2', group: 'B', platform: 'NCBI Influenza + BLAST', max: 'L1', cred: false },
-    { id: 'B3', group: 'B', platform: 'BV-BRC',                 max: 'L1', cred: false },
-    { id: 'B4', group: 'B', platform: 'Nextstrain / Nextclade', max: 'L1', cred: false },
-    { id: 'B5', group: 'B', platform: 'GISAID EpiFlu',          max: 'L1', cred: true  },
-    { id: 'C1', group: 'C', platform: 'IEDB',                   max: 'L7', cred: false },
-    { id: 'C2', group: 'C', platform: 'Vaxign2',                max: 'L0', cred: false },
-    { id: 'D1', group: 'D', platform: 'ClinicalTrials + ICTRP', max: 'L9', cred: false },
-    { id: 'D2', group: 'D', platform: 'PubMed / Europe PMC',    max: 'L9', cred: false }
+    { id: 'A1', group: 'A', platform: 'RCSB PDB / PDBe',        emits: 'solved structure',               cred: false },
+    { id: 'A2', group: 'A', platform: 'SAbDab',                 emits: 'solved structure',               cred: false },
+    { id: 'A3', group: 'A', platform: 'Foldseek',               emits: 'computational prediction',       cred: false },
+    { id: 'A4', group: 'A', platform: 'AlphaFold DB',           emits: 'computational prediction',       cred: false },
+    { id: 'B1', group: 'B', platform: 'UniProt',                emits: 'sequence or structure analysis', cred: false },
+    { id: 'B2', group: 'B', platform: 'NCBI Influenza + BLAST', emits: 'sequence or structure analysis', cred: false },
+    { id: 'B3', group: 'B', platform: 'BV-BRC',                 emits: 'sequence or structure analysis', cred: false },
+    { id: 'B4', group: 'B', platform: 'Nextstrain / Nextclade', emits: 'sequence or structure analysis', cred: false },
+    { id: 'B5', group: 'B', platform: 'GISAID EpiFlu',          emits: 'sequence or structure analysis', cred: true  },
+    { id: 'C1', group: 'C', platform: 'IEDB',                   emits: null,                             cred: false },
+    { id: 'C2', group: 'C', platform: 'Vaxign2',                emits: 'computational prediction',       cred: false },
+    { id: 'D1', group: 'D', platform: 'ClinicalTrials + ICTRP', emits: null,                             cred: false },
+    { id: 'D2', group: 'D', platform: 'PubMed / Europe PMC',    emits: null,                             cred: false }
   ];
 
-  /* Profiles decide the ladder and the coordinate normaliser. Everything
-     domain-specific lives here; the engine itself knows none of it. */
+  /* Profiles decide the evidence-type vocabulary and the coordinate
+     normaliser. Everything domain-specific lives here; the engine knows
+     none of it. */
   var PROFILES = {
     'influenza-bnab': {
-      ladder: 'vaccine-antibody-L0-L9',
+      types: 'vaccine-antibody',
       normaliser: 'h3-residue-numbering',
-      agents: ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'D1', 'D2']
+      agents: ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'D1', 'D2']
     },
     'generic-lifesci': {
-      ladder: 'generic-L0-L9',
+      types: 'generic-life-science',
       normaliser: 'uniprot-canonical',
       agents: ['A1', 'A4', 'B1', 'D1', 'D2']
     }
@@ -97,7 +103,8 @@
     var p = PROFILES[profileKey];
     var agents = selectedAgents();
     var claim = ($('claim').value || '').trim();
-    var floor = $('floor').value;
+    var floorType = $('floorType').value;
+    var floorDir = $('floorDir').value;
     var provider = $('provider').value;
     var model = ($('model').value || '').trim();
 
@@ -119,11 +126,26 @@
     lines.push('  subtypes: ' + esc(($('subtypes').value || '').trim() || 'unspecified'));
     lines.push('  hosts: ' + esc(($('hosts').value || '').trim() || 'unspecified'));
     lines.push('');
-    lines.push('grading:');
-    lines.push('  ladder: ' + esc(p.ladder));
-    lines.push('  evidence_floor: ' + esc(floor));
-    lines.push('  replicates: 3            # disagreement escalates to human review');
+    lines.push('describe:');
+    lines.push('  evidence_types: ' + esc(p.types));
+    lines.push('  axes: [evidence_type, directness, quality, independence, currency]');
+    lines.push('  combine_axes_into_score: false   # the trade-off belongs to the reader');
+    lines.push('  replicates: 3                    # disagreement escalates to human review');
     lines.push('  require_evidence_sentences: true');
+    lines.push('  quality_when_abstract_only: ' + esc('not assessable from the abstract alone'));
+    lines.push('');
+    lines.push('# Registered before retrieval. Changing either after seeing results');
+    lines.push('# invalidates the run, and the tool refuses it.');
+    lines.push('evidence_floor:');
+    lines.push('  min_evidence_type: ' + esc(floorType));
+    lines.push('  min_directness: ' + esc(floorDir));
+    lines.push('');
+    lines.push('verdict:');
+    lines.push('  values: [insufficient_evidence, contradicted, supported, plausible_unverified]');
+    lines.push('  order: strict            # first matching value decides');
+    lines.push('  min_coverage: 0.5        # below this the verdict is insufficient_evidence');
+    lines.push('  max_unmappable_rate: 0.2');
+    lines.push('  decompose_compound_claim: registered_before_retrieval');
     lines.push('');
     lines.push('normaliser:');
     lines.push('  scheme: ' + esc(p.normaliser));
@@ -142,7 +164,7 @@
       agents.forEach(function (a) {
         lines.push('  - id: ' + a.id);
         lines.push('    platform: ' + esc(a.platform));
-        lines.push('    max_evidence_level: ' + esc(a.max));
+        if (a.emits) lines.push('    emits_evidence_types: [' + esc(a.emits) + ']');
         if (a.cred) lines.push('    requires_credential: true');
       });
     }
@@ -191,7 +213,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (!$('yamlOut')) return;
     renderAgentList();
-    ['claim', 'antigen', 'subtypes', 'hosts', 'floor', 'provider', 'model']
+    ['claim', 'antigen', 'subtypes', 'hosts', 'floorType', 'floorDir', 'provider', 'model']
       .forEach(function (id) {
         var el = $(id);
         if (el) el.addEventListener('input', build);

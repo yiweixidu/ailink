@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://ailink.ca/kollata/start/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AILINK">
-<meta name="description" content="Build a Kollata run profile in the browser: state the claim, choose the agents and the evidence floor, and take the YAML back to your own machine. No account, no API key on this page, nothing sent anywhere.">
+<meta name="description" content="Build a Kollata run profile in the browser: state the claim, choose the agents and the two-axis evidence floor, and take the YAML back to your own machine. No account, no API key on this page, nothing sent anywhere.">
 <link rel="icon" type="image/png" href="../../red-png-square.png">
 <link rel="stylesheet" href="../../assets/fontawesome.css">
 <link rel="stylesheet" href="../../assets/inter.css">
@@ -68,7 +68,7 @@ code.cmd{display:block;padding:10px 12px;border-radius:6px;background:rgba(127,1
             <option value="influenza-bnab" data-i18n="st_profile_flu">Influenza bnAb epitopes (14 agents)</option>
             <option value="generic-lifesci" data-i18n="st_profile_gen">Generic life science (5 agents)</option>
           </select>
-          <p class="small" data-i18n="st_profile_h">The profile carries the evidence ladder and the coordinate normaliser. Everything domain-specific lives here; the engine knows none of it.</p>
+          <p class="small" data-i18n="st_profile_h">The profile carries the evidence-type vocabulary and the coordinate normaliser. Everything domain-specific lives here; the engine knows none of it.</p>
         </div>
 
         <div class="form-group">
@@ -92,15 +92,27 @@ code.cmd{display:block;padding:10px 12px;border-radius:6px;background:rgba(127,1
         </div>
 
         <div class="form-group">
-          <label for="floor" data-i18n="st_floor_l">Evidence floor</label>
-          <select id="floor">
-            <option value="L1">L1 &mdash; bioinformatic conservation and above</option>
-            <option value="L2">L2 &mdash; solved structures and above</option>
-            <option value="L4" selected>L4 &mdash; neutralisation and above</option>
-            <option value="L5">L5 &mdash; passive protection and above</option>
-            <option value="L8">L8 &mdash; clinical only</option>
+          <label for="floorType" data-i18n="st_floor_t_l">Evidence floor &mdash; minimum evidence type</label>
+          <select id="floorType">
+            <option value="computational prediction">Computational prediction</option>
+            <option value="sequence or structure analysis">Sequence or structure analysis</option>
+            <option value="solved structure">Solved structure</option>
+            <option value="binding">Binding</option>
+            <option value="functional in vitro" selected>Functional in vitro</option>
+            <option value="animal model">Animal model</option>
+            <option value="human observational">Human observational</option>
+            <option value="human interventional">Human interventional</option>
           </select>
-          <p class="small" data-i18n="st_floor_h">Records below the floor are still collected and shown. They do not enter the verdict.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="floorDir" data-i18n="st_floor_d_l">Evidence floor &mdash; minimum directness</label>
+          <select id="floorDir">
+            <option value="direct" selected>Direct only</option>
+            <option value="indirect">Direct and indirect</option>
+            <option value="analogous">Direct, indirect and analogous</option>
+          </select>
+          <p class="small" data-i18n="st_floor_h">The floor is two axes, not one rank. It decides which records count towards the verdict; records below it are still collected and shown. It is not a strength score: the profile declares the order used here, and a human interventional study is not automatically stronger evidence for a mechanistic claim than a well-controlled animal study. Both values are registered before retrieval and cannot be changed once results have been seen.</p>
         </div>
 
         <div class="form-group">
@@ -127,7 +139,7 @@ code.cmd{display:block;padding:10px 12px;border-radius:6px;background:rgba(127,1
 
       <div class="feature-block">
         <h3 data-i18n="st_agents_h">Agents</h3>
-        <p class="small" data-i18n="st_agents_sub">Each agent wraps exactly one platform and declares the highest evidence level it may emit. The ceiling is enforced by the engine, so a prediction agent cannot report an experimental result however a paper describes it.</p>
+        <p class="small" data-i18n="st_agents_sub">Each agent wraps exactly one platform. Evidence type is read from each record, not from the database it came from; an agent declares a fixed type only where its resource can emit just one, and the registry enforces that. Conservation mapping is computed in process rather than fetched, so it is not an agent and does not count towards coverage.</p>
         <div id="agentList"></div>
 
         <div class="cov">
